@@ -46,9 +46,9 @@ include = [
 # © 2020 Kev Quirk). See assets/simple.css.LICENSE.
 
 [dependencies]
-ammonia = "4.1.4"
+ammonia = "4.2.5"
 libc = "0.2"
-pulldown-cmark = "0.13"
+pulldown-cmark = "0.13.6"
 syntect = { version = "5.3", default-features = false, features = [
     "default-syntaxes",
     "default-themes",
@@ -57,7 +57,7 @@ syntect = { version = "5.3", default-features = false, features = [
 ] }
 clap = { version = "4", features = ["derive"] }
 notify = "6"
-url = "2.5"
+url = "2.5.9"
 
 [target.'cfg(target_os = "android")'.dependencies]
 jni = "0.21"

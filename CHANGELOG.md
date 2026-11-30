@@ -12,6 +12,11 @@
   filename fallbacks. Recognition is conservative and GitHub-like — only at
   document start, non-empty, first line non-blank — so `---` blocks elsewhere
   in a document still render as visible content.
+- Upgrade `ammonia` to 4.2.5, `pulldown-cmark` to 0.13.6, and `url` to 2.5.9 to
+  address RUSTSEC-2021-0157, RUSTSEC-2021-0158, RUSTSEC-2026-0373,
+  RUSTSEC-2026-0414, RUSTSEC-2026-0433, RUSTSEC-2026-0533, and
+  RUSTSEC-2026-0592 (sanitizer escaping, SVG/MathML mutation XSS, wikilink
+  parser complexity, and a `blob:` URL stack overflow).
 
 ## 0.6.1 - 2026-07-22
 
