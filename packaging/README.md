@@ -5,31 +5,27 @@ desktop CLI and Android app.
 
 ## Release Used
 
-The current manifests target `v0.6.1`:
+The current manifests target `v0.6.2`:
 
 | asset | sha256 |
 |---|---|
-| `mdo-android-arm64.aab` | `2414b20c45e65bd5efb8db9adbdb4d22fa9d55c655ee012e808e281981fe5725` |
-| `mdo-android-arm64.apk` | `addd2bca8315c4248f20f344b316b7988fe543a5c97a003f24afc00d2685c31b` |
-| `mdo-universal-apple-darwin.tar.gz` | `f36cd3cf7153520e9d9875bf4e3e4a6ca164d1ab4fd948b3f91b930bd0c49a65` |
-| `mdo-x86_64-unknown-linux-gnu.tar.gz` | `8848a297e47812751b84986f47c1719ae7600c7d4de33417eb227528c421f227` |
-| `mdo-x86_64-pc-windows-msvc.zip` | `4cca084920edf562ee1fdc8512d3c372be383d4a95f3d51dc2280d4e5e64abc7` |
+| `mdo-android-arm64.aab` | `f4923a48937d7cb1019f9ecdba6926c39bfb0750be49e18646ca0c030eb4e7d3` |
+| `mdo-android-arm64.apk` | `fd241da12a97ce404a50bdc81e8da8dd628dbb8720784b58d29279782957b959` |
+| `mdo-universal-apple-darwin.tar.gz` | `abd31fc87f5d20c8de30f1683d0703ac5c81e5a8e640578031bbe0f2468d2957` |
+| `mdo-x86_64-unknown-linux-gnu.tar.gz` | `5eb7a8874bb84cf3b85f7d272cbc721ce7eff18def3c830262c3c8d450aa9c76` |
+| `mdo-x86_64-pc-windows-msvc.zip` | `68a8b8043428bc2ff9943de500e9fcf46069515a6891683ee87a7b9bfdde7581` |
 
-Before submitting these manifests to a tap, the WinGet package repository, or a
-Scoop bucket, publish the GitHub Release so the versioned URLs below are
-publicly downloadable:
+These hashes are taken from the published release's `SHA256SUMS` asset. The
+versioned downloads are publicly available at:
 
 ```text
-https://github.com/maphew/mdo/releases/download/v0.6.1/<asset>
+https://github.com/maphew/mdo/releases/download/v0.6.2/<asset>
 ```
-
-GitHub reported the `v0.6.1` release assets and hashes above after the release
-workflow published the assets.
 
 ## Layout
 
 - `homebrew/mdo.rb` - formula for a Homebrew tap
-- `winget/Maphew.Mdo/0.6.1/` - WinGet package manifests
+- `winget/Maphew.Mdo/0.6.2/` - WinGet package manifests
 - `scoop/mdo.json` - Scoop bucket manifest
 - `fdroid/` - proposed F-Droid build metadata and submission notes
 - `google-play/` - Play Console checklist and data-safety answers
