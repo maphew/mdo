@@ -1,5 +1,5 @@
 {
-    "version": "0.6.1",
+    "version": "0.6.2",
     "description": "Convert Markdown to standalone HTML5 documents.",
     "homepage": "https://maphew.github.io/mdo/",
     "license": {
@@ -8,8 +8,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/maphew/mdo/releases/download/v0.6.1/mdo-x86_64-pc-windows-msvc.zip",
-            "hash": "4cca084920edf562ee1fdc8512d3c372be383d4a95f3d51dc2280d4e5e64abc7",
+            "url": "https://github.com/maphew/mdo/releases/download/v0.6.2/mdo-x86_64-pc-windows-msvc.zip",
+            "hash": "68a8b8043428bc2ff9943de500e9fcf46069515a6891683ee87a7b9bfdde7581",
             "extract_dir": "mdo-x86_64-pc-windows-msvc"
         }
     },

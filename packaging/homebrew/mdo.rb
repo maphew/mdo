@@ -1,18 +1,18 @@
 class Mdo < Formula
   desc "Convert Markdown to standalone HTML5 documents"
   homepage "https://maphew.github.io/mdo/"
-  version "0.6.1"
+  version "0.6.2"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
-    url "https://github.com/maphew/mdo/releases/download/v0.6.1/mdo-universal-apple-darwin.tar.gz"
-    sha256 "f36cd3cf7153520e9d9875bf4e3e4a6ca164d1ab4fd948b3f91b930bd0c49a65"
+    url "https://github.com/maphew/mdo/releases/download/v0.6.2/mdo-universal-apple-darwin.tar.gz"
+    sha256 "abd31fc87f5d20c8de30f1683d0703ac5c81e5a8e640578031bbe0f2468d2957"
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/maphew/mdo/releases/download/v0.6.1/mdo-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "8848a297e47812751b84986f47c1719ae7600c7d4de33417eb227528c421f227"
+      url "https://github.com/maphew/mdo/releases/download/v0.6.2/mdo-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "5eb7a8874bb84cf3b85f7d272cbc721ce7eff18def3c830262c3c8d450aa9c76"
     end
   end
 
