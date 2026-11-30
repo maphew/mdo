@@ -25,3 +25,7 @@ docs/**/*.html
 # Local Beads runtime artifacts
 .beads/interactions.jsonl
 .beads/last-touched
+/.beads.gate.lock
+
+# Local credentials; never commit registry tokens
+/.env
