@@ -349,6 +349,42 @@ mod tests {
     }
 
     #[test]
+    fn wrapped_document_hides_theme_toggle_in_print() {
+        let html = wrap_html5("<p>hi</p>", "Title", None, None, None, None);
+
+        let fixed_position = html
+            .find("#theme-toggle{position:fixed")
+            .expect("toggle should be positioned on screen");
+        let print_hide = html
+            .find("@media print{#theme-toggle{display:none}}")
+            .expect("toggle should be hidden in print");
+
+        // The print rule must come after the on-screen positioning rule in the
+        // same stylesheet, otherwise the fixed button would print on every page.
+        assert!(print_hide > fixed_position);
+    }
+
+    #[test]
+    fn wrapped_document_uses_compact_print_typography() {
+        let html = wrap_html5("<p>hi</p>", "Title", None, None, None, None);
+
+        let typography = html
+            .split_once("<style id=\"mdo-default-typography\">")
+            .expect("default typography block should be present")
+            .1
+            .split_once("</style>")
+            .expect("typography block should be closed")
+            .0;
+
+        assert!(typography.contains("@media print {"));
+        // Point sizes keep print type independent of the browser root font size.
+        assert!(typography.contains("font-size: 11pt;"));
+        assert!(typography.contains("font-size: 20pt;"));
+        // Screen sizes stay in rem, so the print rules cannot affect the screen.
+        assert!(typography.contains("font-size: 1rem;"));
+    }
+
+    #[test]
     fn wrapped_document_styles_alerts_in_light_and_dark_palettes() {
         let html = wrap_html5("<p>hi</p>", "Title", None, None, None, None);
 
