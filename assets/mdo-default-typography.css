@@ -16,3 +16,41 @@ h2 {
 h3 {
   font-size: 1.4rem;
 }
+
+/* Print typography. simple.css already removes the header, nav, and site footer
+   in print; these rules only shrink the screen type scale so a document stays
+   readable and page-efficient on paper. Units are pt so they are independent of
+   browser root font size. */
+@media print {
+  body {
+    font-size: 11pt;
+    line-height: 1.4;
+  }
+
+  h1 {
+    font-size: 20pt;
+  }
+
+  h2 {
+    font-size: 15pt;
+  }
+
+  h3 {
+    font-size: 12.5pt;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin-top: 1.2em;
+  }
+
+  p {
+    margin: 0 0 0.6em;
+  }
+
+  a,
+  a:visited {
+    color: inherit;
+  }
+}

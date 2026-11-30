@@ -25,6 +25,20 @@ unmodified simple.css typography scale:
 mdo --css restore-simple-css.css input.md
 ```
 
+## Printing
+
+Generated pages carry print rules that drop the screen chrome (site header,
+navigation, footer, and the theme toggle) and switch to a compact point-based
+type scale, so a long document prints legibly without oversized headings.
+Because those rules arrive before any `--css` file, a custom stylesheet can
+still override them:
+
+```css
+@media print {
+  body { font-size: 12pt; }
+}
+```
+
 ## Restyling the theme toggle
 
 The floating light/dark toggle button can be restyled — or hidden — from
