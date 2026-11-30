@@ -30,7 +30,7 @@ This repository uses the **team-maintainer** profile. Unless the user or a
 higher-priority instruction says otherwise, agents completing implementation
 work are authorized to:
 
-- run relevant quality gates;
+- run relevant quality gates (`scripts/preflight.sh`, or `--full` for release-shaped work — not `bd preflight`, which targets a Go/Nix toolchain);
 - close completed Beads issues;
 - commit only their own completed changes;
 - push their working branch and open a pull request;
