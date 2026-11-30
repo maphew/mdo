@@ -3,6 +3,15 @@
 Maintainer-facing procedures: releases, packaging, the docs site, and public
 metrics. Users never need this page.
 
+## Pre-PR checks
+
+`scripts/preflight.sh` mirrors the CI check job and adds the checks CI cannot
+see (Cargo/Android/CHANGELOG version agreement, `.beads/issues.jsonl` not
+dirty). `--full` adds the RustSec audit, crate packaging, and the Android
+build/lint. Do not use `bd preflight` in this repository: it is hardcoded to a
+Go/Nix toolchain with no configuration surface, so it reports inapplicable
+failures and vacuously passes others.
+
 ## Releases
 
 GitHub releases are published from this repository by
@@ -25,9 +34,9 @@ Release checklist:
 3. Set Android's literal `versionName` and monotonically increasing
    `versionCode` in `android/app/build.gradle`. Confirm both Cargo and Android
    versions match the `vX.Y.Z` tag you're about to create.
-4. Run the quality gates (`cargo test`, `cargo clippy`, and
-   `cd android && ./gradlew assembleDebug assembleRelease bundleRelease
-   lintDebug lintRelease`).
+4. Run the quality gates: `scripts/preflight.sh --full` covers formatting,
+   Clippy, Rust and Python tests, crate packaging, the RustSec audit, version
+   consistency, and the Android build/lint in one pass.
 5. Verify the crate payload: `cargo publish --locked --dry-run`.
 6. Commit the release changes (`CHANGELOG.md`, `Cargo.toml`, `Cargo.lock`,
    `android/app/build.gradle`, and the Android changelog entry)

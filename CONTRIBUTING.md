@@ -48,6 +48,17 @@ cargo clippy --all-targets -- -D warnings
 cargo test --all-targets --locked
 ```
 
+Or run all of them, plus the version-consistency and tracker-hygiene checks CI
+cannot see, through one script:
+
+```bash
+scripts/preflight.sh          # formatting, Clippy, tests, Python tests, versions
+scripts/preflight.sh --full   # adds cargo audit, cargo package, Android build
+```
+
+The script mirrors `.github/workflows/ci.yml`, not `bd preflight` — the latter
+is hardcoded to a Go/Nix toolchain and reports inapplicable failures here.
+
 Platform notes: the file-manager integration code is `cfg`-gated per platform,
 so Windows-specific code only compiles on Windows and likewise for Linux.
 CI covers Linux, macOS, and Windows.
