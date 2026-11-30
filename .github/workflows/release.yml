@@ -204,7 +204,11 @@ jobs:
       - name: Install Android SDK tools
         if: env.ANDROID_SIGNING_ENABLED == 'true'
         # android-actions/setup-android v3
+        # Its default package set includes the removed legacy "tools" package,
+        # which makes sdkmanager fail before installing the platform/NDK below.
         uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          packages: platform-tools
 
       - name: Install Android platform and NDK
         if: env.ANDROID_SIGNING_ENABLED == 'true'
