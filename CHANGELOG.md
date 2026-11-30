@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.2 - 2026-11-30
 
 - Render GitHub-flavored alerts (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`,
   `[!WARNING]`, `[!CAUTION]`) as styled callouts with light/dark palettes that
@@ -17,6 +17,12 @@
   RUSTSEC-2026-0414, RUSTSEC-2026-0433, RUSTSEC-2026-0533, and
   RUSTSEC-2026-0592 (sanitizer escaping, SVG/MathML mutation XSS, wikilink
   parser complexity, and a `blob:` URL stack overflow).
+- Print generated pages with compact point-based heading and body sizes and
+  tighter spacing; the light/dark toggle stays hidden in print. Custom `--css`
+  can still override these rules.
+- The `mdo-cli` 0.6.1 package on crates.io was published from code that did not
+  match the `v0.6.1` GitHub tag. Install 0.6.2 from crates.io; it is built from
+  the tagged release commit.
 
 ## 0.6.1 - 2026-07-22
 
