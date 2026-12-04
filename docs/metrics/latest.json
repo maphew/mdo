@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-03T10:15:23Z",
+  "collected_at": "2026-12-04T17:00:40Z",
   "crates_io": {
     "crate": {
       "created_at": "2026-05-30T00:01:38.591296Z",
@@ -21,7 +21,7 @@
     "releases": {
       "releases": [
         {
-          "asset_downloads": 8,
+          "asset_downloads": 10,
           "assets": [
             {
               "browser_download_url": "https://github.com/maphew/mdo/releases/download/v0.6.2/mdo-android-arm64.aab",
@@ -39,7 +39,7 @@
             },
             {
               "browser_download_url": "https://github.com/maphew/mdo/releases/download/v0.6.2/mdo-universal-apple-darwin.tar.gz",
-              "download_count": 1,
+              "download_count": 2,
               "name": "mdo-universal-apple-darwin.tar.gz",
               "size": 4888884,
               "updated_at": "2026-11-30T22:50:30Z"
@@ -60,7 +60,7 @@
             },
             {
               "browser_download_url": "https://github.com/maphew/mdo/releases/download/v0.6.2/SHA256SUMS",
-              "download_count": 2,
+              "download_count": 3,
               "name": "SHA256SUMS",
               "size": 475,
               "updated_at": "2026-11-30T22:50:30Z"
@@ -299,7 +299,7 @@
         "ok": true,
         "status": 200
       },
-      "total_asset_downloads": 171
+      "total_asset_downloads": 173
     },
     "repository": {
       "repository": {
@@ -309,7 +309,7 @@
         "full_name": "maphew/mdo",
         "html_url": "https://github.com/maphew/mdo",
         "open_issues": 1,
-        "pushed_at": "2026-12-02T05:47:44Z",
+        "pushed_at": "2026-12-03T10:15:29Z",
         "stars": 5,
         "updated_at": "2026-11-11T17:11:27Z",
         "watchers": 0
