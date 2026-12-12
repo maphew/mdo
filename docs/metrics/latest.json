@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-11T01:34:12Z",
+  "collected_at": "2026-12-12T01:31:30Z",
   "crates_io": {
     "crate": {
       "created_at": "2026-05-30T00:01:38.591296Z",
@@ -309,7 +309,7 @@
         "full_name": "maphew/mdo",
         "html_url": "https://github.com/maphew/mdo",
         "open_issues": 1,
-        "pushed_at": "2026-12-10T19:33:24Z",
+        "pushed_at": "2026-12-11T01:34:19Z",
         "stars": 5,
         "updated_at": "2026-11-11T17:11:27Z",
         "watchers": 0
