@@ -45,6 +45,9 @@ If a required commit or sync fails, report the exact command and error.
   `_{agent_runtime}-{model}-{reasoning} on behalf of {user}_`
 - Add this trailer to agent commits:
   `Agent-Signature: {agent_runtime}-{model}-{reasoning} on behalf of {user}`
+- Generate with `agent-sig.sh` (`--trailer` for commits; on `PATH`, canonical
+  in `-o-/bin/agent-sig.sh`). For models without a separate reasoning slider,
+  omit `-{reasoning}` (matching `global/AGENTS.md`).
 
 ## Non-Interactive and Destructive Commands
 
