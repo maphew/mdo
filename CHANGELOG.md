@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- Upgrade `ammonia` to 4.2.8 to address RUSTSEC-2026-0716 (MathML `<set>` tag
+  namespace/`href` XSS) and move off the yanked 4.2.5 release.
+- Build Linux `x86_64` release archives against static
+  `x86_64-unknown-linux-musl` instead of glibc so release binaries run cleanly
+  on older Linux/WSL distributions and musl systems without `GLIBC_2.39`
+  warnings. The Linux release archive filename changes from
+  `mdo-x86_64-unknown-linux-gnu.tar.gz` to
+  `mdo-x86_64-unknown-linux-musl.tar.gz`. Update `docs/install.sh` to prefer
+  the `musl` archive when listed in `SHA256SUMS` and fall back to the `gnu`
+  archive for earlier releases.
+
 ## 0.6.2 - 2026-11-30
 
 - Render GitHub-flavored alerts (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`,
