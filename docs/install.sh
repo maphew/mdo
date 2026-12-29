@@ -51,13 +51,11 @@ case "$os" in
         exit 1
         ;;
     esac
-    asset="mdo-x86_64-unknown-linux-gnu.tar.gz"
-    directory="mdo-x86_64-unknown-linux-gnu"
     bins="mdo mdo-open mdo-setup"
     ;;
   Darwin)
-    asset="mdo-universal-apple-darwin.tar.gz"
     directory="mdo-universal-apple-darwin"
+    asset="${directory}.tar.gz"
     bins="mdo mdo-open"
     ;;
   *)
@@ -74,8 +72,21 @@ tmp="$(mktemp -d 2>/dev/null || mktemp -d -t mdo-install)"
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 
 cd "$tmp"
-download "${base_url}/${asset}" "$asset"
 download "${base_url}/SHA256SUMS" "SHA256SUMS"
+
+if [ "$os" = "Linux" ]; then
+  if grep -q "  mdo-x86_64-unknown-linux-musl\.tar\.gz\$" SHA256SUMS; then
+    directory="mdo-x86_64-unknown-linux-musl"
+  elif grep -q "  mdo-x86_64-unknown-linux-gnu\.tar\.gz\$" SHA256SUMS; then
+    directory="mdo-x86_64-unknown-linux-gnu"
+  else
+    echo "mdo install: no Linux x86_64 archive listed in SHA256SUMS" >&2
+    exit 1
+  fi
+  asset="${directory}.tar.gz"
+fi
+
+download "${base_url}/${asset}" "$asset"
 verify_checksum "$asset"
 
 mkdir -p "$install_dir"

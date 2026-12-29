@@ -31,4 +31,7 @@ https://github.com/maphew/mdo/releases/download/v0.6.2/<asset>
 - `google-play/` - Play Console checklist and data-safety answers
 
 When cutting a new release, update the version, URLs, and hashes from that
-release's `SHA256SUMS` asset.
+release's `SHA256SUMS` asset. Releases after `v0.6.2` publish
+`mdo-x86_64-unknown-linux-musl.tar.gz` instead of
+`mdo-x86_64-unknown-linux-gnu.tar.gz`, so switch the Linux URL in
+`packaging/homebrew/mdo.rb` to `-musl` on the next release refresh.

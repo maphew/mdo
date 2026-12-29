@@ -24,6 +24,7 @@ jobs:
         uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30
         with:
           components: clippy, rustfmt
+          targets: x86_64-unknown-linux-musl
 
       - name: Cache Rust build artifacts
         # Swatinem/rust-cache v2
@@ -52,6 +53,34 @@ jobs:
 
       - name: Verify crate package
         run: cargo package --locked
+
+      - name: Verify static Linux musl build
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --locked --bins --target x86_64-unknown-linux-musl
+          for bin in mdo mdo-open mdo-setup; do
+            path="target/x86_64-unknown-linux-musl/debug/${bin}"
+            test -x "${path}"
+            headers="$(readelf -l "${path}")"
+            if printf '%s\n' "${headers}" | grep -qw INTERP; then
+              echo "${path} unexpectedly requests a dynamic linker (INTERP):" >&2
+              printf '%s\n' "${headers}" >&2
+              exit 1
+            fi
+            dynamic="$(readelf -d "${path}")"
+            if printf '%s\n' "${dynamic}" | grep -q '(NEEDED)'; then
+              echo "${path} unexpectedly has dynamic library dependencies (NEEDED):" >&2
+              printf '%s\n' "${dynamic}" >&2
+              exit 1
+            fi
+          done
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          printf '# Hello musl\n' > "${tmp}/in.md"
+          target/x86_64-unknown-linux-musl/debug/mdo --version
+          target/x86_64-unknown-linux-musl/debug/mdo "${tmp}/in.md" --output "${tmp}/out.html"
+          grep -q '<h1>Hello musl</h1>' "${tmp}/out.html"
 
   windows-check:
     name: Windows build and test

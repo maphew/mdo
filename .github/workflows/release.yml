@@ -36,8 +36,8 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            target: x86_64-unknown-linux-gnu
-            asset: mdo-x86_64-unknown-linux-gnu
+            target: x86_64-unknown-linux-musl
+            asset: mdo-x86_64-unknown-linux-musl
             archive: tar.gz
           - os: windows-latest
             target: x86_64-pc-windows-msvc
@@ -71,15 +71,38 @@ jobs:
 
       - name: Build release binaries
         if: matrix.target != 'universal-apple-darwin'
-        run: cargo build --release --locked --target "${{ matrix.target }}"
+        run: cargo build --release --locked --bins --target "${{ matrix.target }}"
+
+      - name: Verify static Linux binaries
+        if: contains(matrix.target, 'linux-musl')
+        shell: bash
+        run: |
+          set -euo pipefail
+          for bin in mdo mdo-open mdo-setup; do
+            path="target/${{ matrix.target }}/release/${bin}"
+            test -x "${path}"
+            headers="$(readelf -l "${path}")"
+            if printf '%s\n' "${headers}" | grep -qw INTERP; then
+              echo "${path} unexpectedly requests a dynamic linker (INTERP):" >&2
+              printf '%s\n' "${headers}" >&2
+              exit 1
+            fi
+            dynamic="$(readelf -d "${path}")"
+            if printf '%s\n' "${dynamic}" | grep -q '(NEEDED)'; then
+              echo "${path} unexpectedly has dynamic library dependencies (NEEDED):" >&2
+              printf '%s\n' "${dynamic}" >&2
+              exit 1
+            fi
+          done
+          "target/${{ matrix.target }}/release/mdo" --version
 
       - name: Build macOS universal release binaries
         if: matrix.target == 'universal-apple-darwin'
         shell: bash
         run: |
           set -euo pipefail
-          cargo build --release --locked --target x86_64-apple-darwin
-          cargo build --release --locked --target aarch64-apple-darwin
+          cargo build --release --locked --bins --target x86_64-apple-darwin
+          cargo build --release --locked --bins --target aarch64-apple-darwin
 
       - name: Package Unix archive
         if: matrix.archive == 'tar.gz' && matrix.target != 'universal-apple-darwin'
