@@ -1,0 +1,3 @@
+Security update.
+
+* Upgrade the embedded HTML sanitizer (ammonia 4.2.8) to address RUSTSEC-2026-0716
