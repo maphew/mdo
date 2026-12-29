@@ -409,8 +409,16 @@ jobs:
           set -euo pipefail
           existing_dir="$(mktemp -d)"
           trap 'rm -rf "${existing_dir}"' EXIT
-          if gh release view "${RELEASE_TAG}" --json assets --jq '.assets[].name' > "${existing_dir}/assets.txt" 2>/dev/null; then
-            gh release download "${RELEASE_TAG}" -p SHA256SUMS -D "${existing_dir}" >/dev/null 2>&1 || true
+          api_err="${existing_dir}/api.err"
+          if gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${RELEASE_TAG}" --jq '.assets[].name' > "${existing_dir}/assets.txt" 2>"${api_err}"; then
+            if grep -Fxq "SHA256SUMS" "${existing_dir}/assets.txt"; then
+              gh release download "${RELEASE_TAG}" -p SHA256SUMS -D "${existing_dir}"
+            fi
+          elif grep -q "HTTP 404" "${api_err}"; then
+            rm -f "${existing_dir}/assets.txt"
+          else
+            cat "${api_err}" >&2
+            exit 1
           fi
           EXISTING_DIR="${existing_dir}" python3 - <<'PY'
           import os
@@ -422,6 +430,7 @@ jobs:
           assets_file = existing_dir / "assets.txt"
           sums_file = existing_dir / "SHA256SUMS"
 
+          live_assets: set[str] = set()
           entries: dict[str, str] = {}
           if assets_file.is_file() and sums_file.is_file():
               live_assets = {
@@ -445,6 +454,13 @@ jobs:
           dist = Path("target/dist")
           for path in sorted(p for p in dist.iterdir() if p.is_file() and p.name != "SHA256SUMS"):
               entries[path.name] = sha256(path.read_bytes()).hexdigest()
+
+          if sums_file.is_file():
+              missing = (live_assets - {"SHA256SUMS"}) - set(entries)
+              if missing:
+                  raise SystemExit(
+                      f"existing SHA256SUMS missing entries for live assets: {sorted(missing)}"
+                  )
 
           with (dist / "SHA256SUMS").open("w", encoding="utf-8", newline="\n") as out:
               for name, digest in sorted(entries.items()):
