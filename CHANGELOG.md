@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Upgrade `ammonia` to 4.2.8 to address RUSTSEC-2026-0716 (MathML `<set>` tag
+  namespace/`href` XSS) and move off the yanked 4.2.5 release.
 - Build Linux `x86_64` release archives against static
   `x86_64-unknown-linux-musl` instead of glibc so release binaries run cleanly
   on older Linux/WSL distributions and musl systems without `GLIBC_2.39`

@@ -30,3 +30,29 @@ fn ammonia_filters_urls_set_by_svg_animation_elements() {
         "{sanitized}"
     );
 }
+
+#[test]
+fn ammonia_filters_href_on_mathml_set_tag() {
+    // mdo's production policy rejects MathML and SVG entirely. Configure a
+    // test-only builder that permits `math`, `mi`, `set`, and `set[href]` so
+    // this regression test exercises RUSTSEC-2026-0716 directly.
+    let payload = r#"
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <set href="javascript:alert('MATH_SET_XSS')"><mi>x</mi></set>
+            <set href="https://example.com/math-set"><mi>ok</mi></set>
+        </math>
+    "#;
+
+    let sanitized = ammonia::Builder::default()
+        .add_tags(&["math", "mi", "set"])
+        .add_tag_attributes("set", &["href"])
+        .clean(payload)
+        .to_string();
+
+    assert!(!sanitized.contains("javascript:"), "{sanitized}");
+    assert!(!sanitized.contains("MATH_SET_XSS"), "{sanitized}");
+    assert!(
+        sanitized.contains("https://example.com/math-set"),
+        "{sanitized}"
+    );
+}
