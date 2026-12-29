@@ -318,7 +318,6 @@ mod linux_setup {
 mod windows_setup {
     use std::io;
     use std::iter;
-    use std::path::PathBuf;
     use std::ptr;
 
     use windows_sys::Win32::UI::WindowsAndMessaging::{

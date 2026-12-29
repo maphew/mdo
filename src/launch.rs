@@ -3,6 +3,7 @@
 
 use std::io;
 use std::path::Path;
+#[cfg(all(unix, not(target_os = "macos")))]
 use std::time::Duration;
 /// Launch the platform's default handler for `path` (typically a web browser
 /// for `.html`). Non-blocking — the spawned process runs independently.
