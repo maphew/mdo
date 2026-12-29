@@ -21,7 +21,13 @@ GitHub Release. The workflow can also be run manually with an existing tag via
 **Actions → Release → Run workflow**.
 
 The release workflow keeps repository access read-only for build jobs and
-grants `contents: write` only to the final release-publishing job. GitHub
+grants `contents: write` only to the final release-publishing jobs. The macOS
+universal build and publish (`macos-build` and `publish-macos`) run
+independently from the Linux, Windows, and Android release path so macOS runner
+queue timeouts do not delay publishing those assets. If macOS times out,
+backfill it later via `gh run rerun <run-id> --failed` or
+**Actions -> Release -> Run workflow** with `macos_only` checked (`macos_only`
+targets an existing release and fails closed if none exists yet). GitHub
 Actions are pinned to commit SHAs, with Dependabot configured to propose
 updates.
 
@@ -45,8 +51,9 @@ Release checklist:
    edits are silently left out of the release.
 7. Tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`.
 8. Publish the crate from that clean release commit: `cargo publish --locked`.
-9. After the workflow publishes assets, refresh the package manifests
-   (below) with the new version, URLs, and `SHA256SUMS` hashes.
+9. After both publish jobs (`publish` and `publish-macos`) finish, refresh the
+   package manifests (below) with the new version, URLs, and finalized
+   `SHA256SUMS` hashes.
 
 The crates.io package is `mdo-cli` (the `mdo` crate name was taken); the
 installed binary is `mdo`. Crates.io publishing is authenticated separately

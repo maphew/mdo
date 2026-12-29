@@ -15,9 +15,18 @@ on:
         required: false
         default: false
         type: boolean
+      macos_only:
+        description: "Build and publish only the macOS universal archive to an existing release"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
+
+concurrency:
+  group: release-${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+  cancel-in-progress: false
 
 env:
   CARGO_TERM_COLOR: always
@@ -26,6 +35,7 @@ jobs:
   build:
     name: Build ${{ matrix.asset }}
     runs-on: ${{ matrix.os }}
+    if: github.event_name != 'workflow_dispatch' || inputs.macos_only != true
     permissions:
       contents: read
     env:
@@ -43,10 +53,6 @@ jobs:
             target: x86_64-pc-windows-msvc
             asset: mdo-x86_64-pc-windows-msvc
             archive: zip
-          - os: macos-latest
-            target: universal-apple-darwin
-            asset: mdo-universal-apple-darwin
-            archive: tar.gz
 
     steps:
       - name: Checkout
@@ -60,7 +66,7 @@ jobs:
         # dtolnay/rust-toolchain stable
         uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8
         with:
-          targets: ${{ matrix.target == 'universal-apple-darwin' && 'x86_64-apple-darwin,aarch64-apple-darwin' || matrix.target }}
+          targets: ${{ matrix.target }}
 
       - name: Cache Rust build artifacts
         # Swatinem/rust-cache v2
@@ -70,7 +76,6 @@ jobs:
         run: cargo test --locked
 
       - name: Build release binaries
-        if: matrix.target != 'universal-apple-darwin'
         run: cargo build --release --locked --bins --target "${{ matrix.target }}"
 
       - name: Verify static Linux binaries
@@ -96,16 +101,8 @@ jobs:
           done
           "target/${{ matrix.target }}/release/mdo" --version
 
-      - name: Build macOS universal release binaries
-        if: matrix.target == 'universal-apple-darwin'
-        shell: bash
-        run: |
-          set -euo pipefail
-          cargo build --release --locked --bins --target x86_64-apple-darwin
-          cargo build --release --locked --bins --target aarch64-apple-darwin
-
       - name: Package Unix archive
-        if: matrix.archive == 'tar.gz' && matrix.target != 'universal-apple-darwin'
+        if: matrix.archive == 'tar.gz'
         shell: bash
         run: |
           set -euo pipefail
@@ -115,28 +112,6 @@ jobs:
           cp "target/${{ matrix.target }}/release/mdo" "${staging}/"
           cp "target/${{ matrix.target }}/release/mdo-open" "${staging}/"
           cp "target/${{ matrix.target }}/release/mdo-setup" "${staging}/"
-          cp README.md CHANGELOG.md LICENSE-MIT LICENSE-APACHE "${staging}/"
-          cp assets/mdo-default-typography.css "${staging}/"
-          cp assets/restore-simple-css.css "${staging}/"
-          tar -C target/dist -czf "target/dist/${asset}.tar.gz" "${asset}"
-
-      - name: Package macOS universal archive
-        if: matrix.target == 'universal-apple-darwin'
-        shell: bash
-        run: |
-          set -euo pipefail
-          asset="${{ matrix.asset }}"
-          staging="target/dist/${asset}"
-          mkdir -p "${staging}"
-          lipo -create \
-            -output "${staging}/mdo" \
-            target/x86_64-apple-darwin/release/mdo \
-            target/aarch64-apple-darwin/release/mdo
-          lipo -create \
-            -output "${staging}/mdo-open" \
-            target/x86_64-apple-darwin/release/mdo-open \
-            target/aarch64-apple-darwin/release/mdo-open
-          chmod +x "${staging}/mdo" "${staging}/mdo-open"
           cp README.md CHANGELOG.md LICENSE-MIT LICENSE-APACHE "${staging}/"
           cp assets/mdo-default-typography.css "${staging}/"
           cp assets/restore-simple-css.css "${staging}/"
@@ -180,6 +155,7 @@ jobs:
   android-build:
     name: Build signed Android packages
     runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_dispatch' || inputs.macos_only != true
     permissions:
       contents: read
     env:
@@ -318,13 +294,91 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  macos-build:
+    name: Build mdo-universal-apple-darwin
+    runs-on: macos-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+
+    steps:
+      - name: Checkout
+        # actions/checkout v5
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+          persist-credentials: false
+
+      - name: Verify checkout matches release tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag_commit="$(git rev-parse "${RELEASE_TAG}^{commit}")"
+          head_commit="$(git rev-parse HEAD)"
+          if [ "${head_commit}" != "${tag_commit}" ]; then
+            echo "HEAD ${head_commit} does not match ${RELEASE_TAG} commit ${tag_commit}" >&2
+            exit 1
+          fi
+
+      - name: Install Rust
+        # dtolnay/rust-toolchain stable
+        uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8
+        with:
+          targets: x86_64-apple-darwin,aarch64-apple-darwin
+
+      - name: Cache Rust build artifacts
+        # Swatinem/rust-cache v2
+        uses: Swatinem/rust-cache@42dc69e1aa15d09112580998cf2ef0119e2e91ae
+
+      - name: Test
+        run: cargo test --locked
+
+      - name: Build macOS universal release binaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --release --locked --bins --target x86_64-apple-darwin
+          cargo build --release --locked --bins --target aarch64-apple-darwin
+
+      - name: Package macOS universal archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          asset="mdo-universal-apple-darwin"
+          staging="target/dist/${asset}"
+          mkdir -p "${staging}"
+          lipo -create \
+            -output "${staging}/mdo" \
+            target/x86_64-apple-darwin/release/mdo \
+            target/aarch64-apple-darwin/release/mdo
+          lipo -create \
+            -output "${staging}/mdo-open" \
+            target/x86_64-apple-darwin/release/mdo-open \
+            target/aarch64-apple-darwin/release/mdo-open
+          chmod +x "${staging}/mdo" "${staging}/mdo-open"
+          cp README.md CHANGELOG.md LICENSE-MIT LICENSE-APACHE "${staging}/"
+          cp assets/mdo-default-typography.css "${staging}/"
+          cp assets/restore-simple-css.css "${staging}/"
+          tar -C target/dist -czf "target/dist/${asset}.tar.gz" "${asset}"
+
+      - name: Upload archive artifact
+        # actions/upload-artifact v7.0.1
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: mdo-universal-apple-darwin
+          path: target/dist/mdo-universal-apple-darwin.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
   publish:
     name: Publish GitHub Release
     runs-on: ubuntu-latest
     needs: [build, android-build]
-    # An Android failure must not block the desktop archives that released
-    # independently before android-build existed; it fails loudly on its own.
-    if: always() && needs.build.result == 'success'
+    # An Android or macOS failure must not block the Linux and Windows archives;
+    # Android fails loudly on its own, and macOS publishes via publish-macos.
+    if: always() && (github.event_name != 'workflow_dispatch' || inputs.macos_only != true) && needs.build.result == 'success'
     permissions:
       contents: write
 
@@ -345,20 +399,56 @@ jobs:
         # actions/download-artifact v4
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
+          pattern: 'mdo-{x86_64-unknown-linux-musl,x86_64-pc-windows-msvc,android-arm64}'
           path: target/dist
           merge-multiple: true
 
       - name: Generate checksums
+        shell: bash
         run: |
-          python3 - <<'PY'
+          set -euo pipefail
+          existing_dir="$(mktemp -d)"
+          trap 'rm -rf "${existing_dir}"' EXIT
+          if gh release view "${RELEASE_TAG}" --json assets --jq '.assets[].name' > "${existing_dir}/assets.txt" 2>/dev/null; then
+            gh release download "${RELEASE_TAG}" -p SHA256SUMS -D "${existing_dir}" >/dev/null 2>&1 || true
+          fi
+          EXISTING_DIR="${existing_dir}" python3 - <<'PY'
+          import os
           from hashlib import sha256
           from pathlib import Path
 
+          hex_chars = set("0123456789abcdefABCDEF")
+          existing_dir = Path(os.environ["EXISTING_DIR"])
+          assets_file = existing_dir / "assets.txt"
+          sums_file = existing_dir / "SHA256SUMS"
+
+          entries: dict[str, str] = {}
+          if assets_file.is_file() and sums_file.is_file():
+              live_assets = {
+                  line.strip()
+                  for line in assets_file.read_text(encoding="utf-8").splitlines()
+                  if line.strip()
+              }
+              for raw in sums_file.read_text(encoding="utf-8").splitlines():
+                  if not raw.strip():
+                      continue
+                  digest, sep, name = raw.partition("  ")
+                  if (
+                      sep == "  "
+                      and len(digest) == 64
+                      and all(c in hex_chars for c in digest)
+                      and name in live_assets
+                      and name != "SHA256SUMS"
+                  ):
+                      entries[name] = digest.lower()
+
           dist = Path("target/dist")
-          files = sorted(p for p in dist.iterdir() if p.is_file())
-          with (dist / "SHA256SUMS").open("w", encoding="utf-8") as out:
-              for path in files:
-                  out.write(f"{sha256(path.read_bytes()).hexdigest()}  {path.name}\n")
+          for path in sorted(p for p in dist.iterdir() if p.is_file() and p.name != "SHA256SUMS"):
+              entries[path.name] = sha256(path.read_bytes()).hexdigest()
+
+          with (dist / "SHA256SUMS").open("w", encoding="utf-8", newline="\n") as out:
+              for name, digest in sorted(entries.items()):
+                  out.write(f"{digest}  {name}\n")
           PY
 
       - name: Verify checkout matches release tag
@@ -384,3 +474,94 @@ jobs:
           else
             gh release create "${RELEASE_TAG}" target/dist/* "${release_flags[@]}"
           fi
+
+  publish-macos:
+    name: Publish macOS Release Asset
+    runs-on: ubuntu-latest
+    needs: [publish, macos-build]
+    # Run after publish so SHA256SUMS updates are serialized.
+    if: always() && needs.macos-build.result == 'success' && (needs.publish.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.macos_only == true && needs.publish.result == 'skipped'))
+    permissions:
+      contents: write
+
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+
+    steps:
+      - name: Checkout
+        # actions/checkout v5
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+          persist-credentials: false
+
+      - name: Verify checkout matches release tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag_commit="$(git rev-parse "${RELEASE_TAG}^{commit}")"
+          head_commit="$(git rev-parse HEAD)"
+          if [ "${head_commit}" != "${tag_commit}" ]; then
+            echo "HEAD ${head_commit} does not match ${RELEASE_TAG} commit ${tag_commit}" >&2
+            exit 1
+          fi
+
+      - name: Download macOS archive artifact
+        # actions/download-artifact v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mdo-universal-apple-darwin
+          path: target/dist
+
+      - name: Merge macOS checksum and upload asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          existing_dir="$(mktemp -d)"
+          trap 'rm -rf "${existing_dir}"' EXIT
+          gh release view "${RELEASE_TAG}" --json assets --jq '.assets[].name' > "${existing_dir}/assets.txt"
+          gh release download "${RELEASE_TAG}" -p SHA256SUMS -D "${existing_dir}"
+          EXISTING_DIR="${existing_dir}" python3 - <<'PY'
+          import os
+          from hashlib import sha256
+          from pathlib import Path
+
+          hex_chars = set("0123456789abcdefABCDEF")
+          existing_dir = Path(os.environ["EXISTING_DIR"])
+          live_assets = {
+              line.strip()
+              for line in (existing_dir / "assets.txt").read_text(encoding="utf-8").splitlines()
+              if line.strip()
+          }
+          archive = Path("target/dist/mdo-universal-apple-darwin.tar.gz")
+          if not archive.is_file():
+              raise SystemExit(f"missing macOS archive: {archive}")
+
+          entries: dict[str, str] = {}
+          for raw in (existing_dir / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+              if not raw.strip():
+                  continue
+              digest, sep, name = raw.partition("  ")
+              if (
+                  sep == "  "
+                  and len(digest) == 64
+                  and all(c in hex_chars for c in digest)
+                  and name in live_assets
+                  and name not in {"SHA256SUMS", archive.name}
+              ):
+                  entries[name] = digest.lower()
+
+          entries[archive.name] = sha256(archive.read_bytes()).hexdigest()
+          missing = (live_assets - {"SHA256SUMS"}) - set(entries)
+          if missing:
+              raise SystemExit(
+                  f"existing SHA256SUMS missing entries for live assets: {sorted(missing)}"
+              )
+
+          out_path = Path("target/dist/SHA256SUMS")
+          with out_path.open("w", encoding="utf-8", newline="\n") as out:
+              for name, digest in sorted(entries.items()):
+                  out.write(f"{digest}  {name}\n")
+          PY
+          gh release upload "${RELEASE_TAG}" target/dist/mdo-universal-apple-darwin.tar.gz target/dist/SHA256SUMS --clobber
