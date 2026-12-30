@@ -108,9 +108,18 @@ run_check "Rust tests" cargo test --all-targets --all-features --locked
 # ─── Python helper scripts ───────────────────────────────────────────────
 if have python3; then
     run_check "Python tests (scripts)" python3 -m unittest discover -s tests -p 'test_*.py'
+    if [ -x target/debug/mdo ]; then
+        run_check "Docs freshness, links, and inventory" env MDO_BIN=target/debug/mdo python3 scripts/check-docs.py
+    elif [ -x target/debug/mdo.exe ]; then
+        run_check "Docs freshness, links, and inventory" env MDO_BIN=target/debug/mdo.exe python3 scripts/check-docs.py
+    else
+        run_check "Docs freshness, links, and inventory" python3 scripts/check-docs.py
+    fi
 else
     say_section "Python tests (scripts)"
     record_skip "Python tests (scripts)" "python3 not installed"
+    say_section "Docs freshness, links, and inventory"
+    record_skip "Docs freshness, links, and inventory" "python3 not installed"
 fi
 
 # ─── Version consistency ─────────────────────────────────────────────────

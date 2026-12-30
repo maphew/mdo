@@ -7,7 +7,9 @@ metrics. Users never need this page.
 
 `scripts/preflight.sh` mirrors the CI check job and adds the checks CI cannot
 see (Cargo/Android/CHANGELOG version agreement, `.beads/issues.jsonl` not
-dirty). `--full` adds the RustSec audit, crate packaging, and the Android
+dirty). It also runs `scripts/check-docs.py` for CLI help freshness,
+`README.html` freshness, local Markdown links, and `DOC_INVENTORY.md` coverage.
+`--full` adds the RustSec audit, crate packaging, and the Android
 build/lint. Do not use `bd preflight` in this repository: it is hardcoded to a
 Go/Nix toolchain with no configuration surface, so it reports inapplicable
 failures and vacuously passes others.
@@ -15,7 +17,7 @@ failures and vacuously passes others.
 ## Releases
 
 GitHub releases are published from this repository by
-`.github/workflows/release.yml`. Push a version tag such as `v0.6.1` to build
+`.github/workflows/release.yml`. Push a version tag such as `v0.6.3` to build
 Linux, macOS, Windows, and signed Android packages and publish them to a
 GitHub Release. The workflow can also be run manually with an existing tag via
 **Actions → Release → Run workflow**.
@@ -38,8 +40,10 @@ Release checklist:
 2. Bump `version` in `Cargo.toml` (and let `Cargo.lock` update by building,
    e.g. `cargo check`).
 3. Set Android's literal `versionName` and monotonically increasing
-   `versionCode` in `android/app/build.gradle`. Confirm both Cargo and Android
-   versions match the `vX.Y.Z` tag you're about to create.
+   `versionCode` in `android/app/build.gradle`, and add
+   `android/fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
+   Confirm both Cargo and Android versions match the `vX.Y.Z` tag you're about
+   to create.
 4. Run the quality gates: `scripts/preflight.sh --full` covers formatting,
    Clippy, Rust and Python tests, crate packaging, the RustSec audit, version
    consistency, and the Android build/lint in one pass.
@@ -92,6 +96,8 @@ from GitHub Release assets:
 - `packaging/homebrew/mdo.rb` — formula for a Homebrew tap
 - `packaging/winget/` — WinGet package manifests
 - `packaging/scoop/mdo.json` — Scoop bucket manifest
+- `packaging/fdroid/` - proposed F-Droid build metadata and submission notes
+- `packaging/google-play/` - Play Console checklist and data-safety answers
 
 See [`packaging/README.md`](https://github.com/maphew/mdo/blob/main/packaging/README.md)
 for the currently targeted release and hashes. When cutting a new release,
@@ -102,8 +108,9 @@ before submitting to a tap, bucket, or the WinGet repository.
 
 The GitHub Pages site is the `docs/` directory, deployed by
 `.github/workflows/pages.yml` on every push to `main`. The workflow builds
-mdo, then renders every `docs/**/*.md` page to HTML with
-`scripts/build-docs.py` using mdo's out-of-the-box settings — so the site
+mdo, then renders the public `docs/**/*.md` pages to HTML with
+`scripts/build-docs.py` (skipping internal audit records listed below) using
+mdo's out-of-the-box settings - so the site
 shows the same output users get on their own machines. The one exception is
 the homepage `docs/index.md`, rendered with the `--css docs/assets/site.css`
 override to demo the [faux browser window](faux-browser-window.md).
@@ -116,8 +123,17 @@ resolve on the published site.
 Regenerate the pages locally with:
 
 ```bash
-python scripts/build-docs.py
+python3 scripts/build-docs.py
 ```
+
+`scripts/build-docs.py` skips `docs/DOC_INVENTORY.md` and
+`docs/staged-for-removal/`, and `.github/workflows/pages.yml` removes them
+before uploading the site artifact, so neither raw Markdown nor HTML for
+internal audit records is published to GitHub Pages. Run
+`python3 scripts/check-docs.py` (also enforced in CI and
+`scripts/preflight.sh`) to verify `docs/usage.md` CLI help freshness,
+`README.html` freshness, local Markdown link resolution, and
+`docs/DOC_INVENTORY.md` coverage.
 
 Generated pages are not checked in — they are gitignored and built fresh by
 the Pages workflow on every deploy. The only tracked HTML under `docs/` is
@@ -125,7 +141,7 @@ the hand-written metrics pages (`docs/metrics/*.html`).
 
 `README.html` at the repository root is a plain `mdo README.md` render kept
 as an example of default output; `scripts/build-docs.py` does not touch it.
-Regenerate it separately when the README changes, e.g.
+Regenerate it separately when `README.md` or `mdo` output changes, e.g.
 `cargo run --quiet -- README.md`.
 
 ## Architecture decision records

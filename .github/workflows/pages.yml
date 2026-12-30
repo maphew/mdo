@@ -39,6 +39,9 @@ jobs:
           MDO_BIN: ./target/release/mdo
         run: python3 scripts/build-docs.py
 
+      - name: Remove internal audit files from site artifact
+        run: rm -rf docs/staged-for-removal docs/DOC_INVENTORY.md
+
       - name: Configure Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 

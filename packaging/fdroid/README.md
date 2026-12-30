@@ -6,8 +6,11 @@ all source and dependencies are FLOSS, the app builds with Gradle/Rust/NDK,
 and it has no ads, tracking, proprietary service dependency, or network
 requirement.
 
-The draft is deliberately disabled until the first tagged release containing
-the Android source. At that release:
+Tagged releases containing the Android source (`v0.6.1`-`v0.6.3`) now exist,
+but `io.github.maphew.mdo.yml` remains a disabled pre-submission draft pinned
+to preview commit `5b8c6e4` pending an update to a tagged release and real
+phone screenshots (tracked in bead `mdo-8j1`). Before opening the upstream
+merge request:
 
 1. replace the preview build block with the tag's full commit SHA, literal
    `versionName`, and `versionCode`;

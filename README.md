@@ -3,11 +3,12 @@
 `mdo` is a small, fast, self-contained command-line tool that turns a
 Markdown file into a styled, standalone HTML5 page — because Markdown is
 great for writing and diffing, but calmer to *read* in a browser. Pages
-include embedded [simple.css](https://simplecss.org/) styling and automatic
-light/dark mode with a manual toggle, and mdo makes no network calls at
-runtime. With the optional file-manager integration, opening a `.md` file as
-rendered HTML is as fast as opening it in a text editor. Linux, macOS, and
-Windows.
+include embedded [simple.css](https://simplecss.org/) styling, static syntax
+highlighting, GFM alerts, YAML front matter support (hidden metadata and
+`title:`), compact print styling, and automatic light/dark mode with a manual
+toggle. mdo makes no network calls at runtime. With the optional file-manager
+integration, opening a `.md` file as rendered HTML is as fast as opening it in
+a text editor. Linux, macOS, and Windows.
 
 Project site: <https://maphew.github.io/mdo/> ·
 Public metrics: <https://maphew.github.io/mdo/metrics/>
@@ -30,7 +31,11 @@ The hosted installers fetch the latest
 [GitHub Release](https://github.com/maphew/mdo/releases), verify it against
 `SHA256SUMS`, and install into a user-local bin directory
 (`$HOME/.local/bin`, or `%LOCALAPPDATA%\mdo\bin` on Windows; set
-`MDO_INSTALL_DIR` to change). Manual archives are on the Releases page.
+`MDO_INSTALL_DIR` to change). Supported prebuilt targets are Linux `x86_64`
+(static musl), macOS universal (Intel and Apple Silicon), and Windows `x64`.
+`install.ps1` installs `mdo-setup.exe`; on Linux, `install.sh` installs
+`mdo-setup` and registers the **mdo Setup** application-menu entry. Manual
+archives are on the Releases page.
 
 Rust users can build from source instead with `cargo install mdo-cli`
 (needs a working Rust toolchain, including the MSVC linker on Windows), or
@@ -93,11 +98,10 @@ integration is strictly per-user. Details and reporting:
 
 ## Project status — feedback wanted
 
-mdo is young and honest about it: v0.5 is released, v0.6 is in progress. It
-does its core job — double-click a `.md` file, get a rendered page — every
-day on the author's Windows and Linux machines. macOS binaries are built and
-released but are the least exercised, and the Finder integration is still a
-manual recipe.
+mdo is young and honest about it: v0.6.x is released (latest v0.6.3) and runs
+every day on the author's Windows and Linux machines. macOS binaries are built
+and released but are the least exercised, and the Finder integration is still a
+manual recipe. The Android app is in preview.
 
 What we don't know yet is whether mdo is useful to anyone who isn't the
 author. That's the question this phase of the project exists to answer, and

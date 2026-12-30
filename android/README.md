@@ -36,11 +36,28 @@ devices running Android 6.0 or newer.
 
 - Launch **mdo**, tap **Open**, and choose a Markdown document.
 - Or open/share a Markdown document from Android's Files app and select
-  **mdo**.
+  **mdo**. The app handles `ACTION_VIEW` and `ACTION_SEND` for
+  `text/markdown`, `text/x-markdown`, and `text/plain`, including sharing
+  plain Markdown text directly from another app (not only file URIs).
 
 Documents are read through Android's Storage Access Framework, so the app
-does not request broad storage access. Raw HTML is sanitized. Relative local
-images are not yet resolved through document-provider URIs.
+does not request broad storage access. Key behavior:
+
+- Uses the full shared rendering pipeline: tables, footnotes, task lists,
+  strikethrough, GFM alerts, static syntax highlighting, YAML front matter
+  (`title:` + hidden metadata), and `Source modified` timestamps (when the
+  document provider supplies a modified time).
+- Raw HTML is always sanitized (there is no `--unsafe-html` option).
+- Accepts UTF-8 input (stripping a leading UTF-8 BOM if present) up to a
+  16 MB per-document limit.
+- In-document `#fragment` links scroll inside the page; external links open
+  in another app chosen by Android.
+- The WebView runs strictly offline (network loads and direct file/content
+  URI access are disabled; JavaScript and DOM storage stay enabled locally
+  for the theme toggle and local-time footer formatting). The currently
+  opened document URI persists across screen rotation and activity recreation
+  (shared plain text is not restored on recreation).
+- Relative local images are not yet resolved through document-provider URIs.
 
 The app's privacy policy is
 [`docs/android-privacy.md`](../docs/android-privacy.md). It has no Internet

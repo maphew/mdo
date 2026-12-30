@@ -1,5 +1,7 @@
 # Things tried: interactive preview window
 
+Status: archived historical note (non-authoritative).
+
 An earlier version of the homepage hero was fully interactive: a "browser
 window" (an iframe showing `assets/sample.html`) with **working minimize,
 maximize/restore, and close buttons**, a macOS-style dock that reappeared

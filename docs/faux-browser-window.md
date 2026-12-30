@@ -16,7 +16,7 @@ pages. For the general `--css` mechanics and cascade order, see
 The homepage source (`docs/index.md`) contains only this:
 
 ```markdown
-![A mammoth beside a bluefin tuna in a snowy prehistoric scene.](assets/mammoth-bluefinhero-1024x695.jpg)
+![A mammoth pair in a snowy prehistoric scene.](assets/mammoth-bluefinhero-1024x695.jpg)
 
 > sample.md rendered by mdo
 >
