@@ -4,6 +4,15 @@ Status: tried, retired from the active product.
 Date: 2026-06-17
 Related bead: mdo-rp0
 
+> **Archived historical note (non-authoritative):** This document records why
+> the earlier multi-dialog native GUI onboarding (`MessageBoxW` / `zenity`
+> dialog chains) was retired on 2026-06-17. Later releases (v0.5.0+) renamed
+> `--tour` to `--setup`, restored the no-argument landing page, and
+> reintroduced `mdo-setup` as a thin terminal launcher for `mdo --setup`.
+> For current behavior, see
+> [File-manager integration](../file-manager-integration.md) and
+> [ADR 0004](../adr/0004-state-aware-setup-launcher.md).
+
 ## Decision
 
 Keep the supported first-run experience in the terminal:

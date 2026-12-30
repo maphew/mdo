@@ -74,7 +74,10 @@ Start with the hosted installer unless you already use Rust. It fetches the late
 curl -fsSL https://maphew.github.io/mdo/install.sh | sh
 ```
 
-Installs to `$HOME/.local/bin` by default. Set `MDO_INSTALL_DIR` first to choose another directory.
+Installs to `$HOME/.local/bin` by default (Linux `x86_64` static musl, macOS
+universal). On Linux it also installs `mdo-setup` and registers the
+**mdo Setup** application-menu entry. Set `MDO_INSTALL_DIR` first to choose
+another directory.
 
 ### Windows PowerShell
 
@@ -82,24 +85,18 @@ Installs to `$HOME/.local/bin` by default. Set `MDO_INSTALL_DIR` first to choose
 irm https://maphew.github.io/mdo/install.ps1 | iex
 ```
 
-Installs to `%LOCALAPPDATA%\mdo\bin` by default and adds that directory to your user `PATH` when needed. After installation, double-click `mdo-setup.exe` for guided first-time configuration.
+Installs Windows `x64` binaries (`mdo.exe`, `mdo-open.exe`, and `mdo-setup.exe`)
+to `%LOCALAPPDATA%\mdo\bin` by default and adds that directory to your user
+`PATH` when needed. After installation, double-click `mdo-setup.exe` for guided
+first-time configuration.
 
 ### Android preview
 
-The Android app is not yet available from Google Play or F-Droid. Download the signed [`mdo-android-arm64.apk`](https://github.com/maphew/mdo/releases/latest/download/mdo-android-arm64.apk) from the latest GitHub Release, open it on your device, and approve Android's prompt to allow installation from that source. It supports 64-bit ARM devices running Android 6.0 or newer.
-
-To build the preview from source instead, install JDK 17, Android SDK platform 36, NDK `28.2.13676358`, Rust, and [`cargo-ndk`](https://github.com/bbqsrc/cargo-ndk). Then connect a device with USB debugging enabled and run:
-
-```bash
-git clone https://github.com/maphew/mdo.git
-cd mdo
-rustup target add aarch64-linux-android
-cargo install cargo-ndk --locked
-cd android
-./gradlew installDebug
-```
-
-On Windows, use `gradlew.bat installDebug`. See the [complete Android build and usage guide](https://github.com/maphew/mdo/blob/main/android/README.md) for requirements, package details, privacy information, and current limitations.
+The Android app is not yet available from Google Play or F-Droid. Download the
+signed [`mdo-android-arm64.apk`](https://github.com/maphew/mdo/releases/latest/download/mdo-android-arm64.apk)
+from the latest GitHub Release (64-bit ARM, Android 6.0 or newer). Build steps,
+supported intents, limitations, and privacy details live in the
+[Android guide](https://github.com/maphew/mdo/blob/main/android/README.md).
 
 ### Cargo for Rust developers
 
@@ -130,11 +127,11 @@ Setup explains the render-and-open workflow, the normal convert-once command, an
 
 ### Opt in when ready
 
-Running `mdo` withoit arguments prints a short **Open Markdown as HTML** landing page and exits successfully; use `mdo --help` for full CLI reference. Run `mdo --setup` for guided file manager integration. On Windows and Linux offers to install **Open as HTML** for the current user only. The default answer is **Yes**, but mdo still does not change the default Markdown app. Choose **No** to skip or run setup again later. After pressing Enter to finish setup, mdo opens a short welcome sample to verify the browser-opening flow. 
+Running `mdo` without arguments prints a short **Open Markdown as HTML** landing page and exits successfully; use `mdo --help` for the full CLI reference. Run `mdo --setup` for guided file-manager integration. On Windows and Linux, it offers to install **Open as HTML** for the current user only. On first run the default answer is **Yes**, and mdo still does not change your default Markdown app; if mdo detects its own existing registration, it defaults to **No** (leave unchanged) and lets you reinstall with **Yes**. Choose **No** to skip or run setup again later. After pressing Enter to finish setup, mdo opens a short welcome sample to verify the browser-opening flow.
 
 On Windows, double-click `mdo-setup.exe` to open the same guided setup without a terminal; on Linux, launch **mdo Setup** from your application menu or run `mdo-setup`. Launcher details are in the [file-manager integration guide](file-manager-integration.md).
 
-The two methods give same results. 
+The two methods give the same results.
 
 ## Usage
 
@@ -156,12 +153,14 @@ mdo --open notes.md
 ### What the output includes
 
 - HTML5 document shell with responsive viewport metadata
-- Embedded simple.css plus calmer mdo heading defaults
+- Embedded simple.css plus calmer mdo heading defaults and compact print typography
 - Optional `--css` overrides appended after defaults
 - Release CSS to restore the vendored simple.css typography
-- Tables, footnotes, task lists, and strikethrough
-- Title derived from the first top-level heading
-- Light/dark theme toggle in styled output
+- Tables, footnotes, task lists, strikethrough, and GFM alerts
+- Static syntax highlighting for fenced code blocks (light/dark, CSS omitted when unused)
+- YAML front matter (hidden from output, with `title:` used for the page title ahead of the first H1 and filename stem)
+- Light/dark theme toggle in styled output (hidden in print)
+- Restrained `Source modified` timestamp footer
 
 ## Imaginative Markdown + CSS
 
@@ -179,12 +178,11 @@ mdo.exe --install-file-manager
 mdo.exe --uninstall-file-manager
 ```
 
-- Right-click an `.md` file and choose **Open as HTML**; on Windows 11 it may be under **Show more options**.
-- **Open with** offers **Open as HTML**.
-- If **Open as HTML** is made the default handler, double-click opens the browser.
-- If `mdo-open.exe` is next to `mdo.exe`, it is used for flash-free Explorer launches; otherwise the single `mdo.exe` binary still works.
-- `mdo-setup.exe` and `mdo-open.exe` open guided setup in a fresh `wt` windows terminal with the **One Half Light** color scheme and center it on the active display, falling back to a plain new console when `wt` cannot be started.
-- Windows Open With should show the friendly name **Open as HTML** with the mdo icon instead of exposing the wrapper file name.
+- Right-click an `.md` file and choose **Open as HTML** (on Windows 11 it may be under **Show more options**), or pick **Open as HTML** from **Open with**.
+- Uses `mdo-open.exe` when present beside `mdo.exe` for flash-free launches; otherwise falls back to `mdo.exe`.
+- `mdo-setup.exe` and no-file `mdo-open.exe` launch guided setup in Windows Terminal (`wt`) or a plain console fallback.
+
+See [Windows implementation details](file-manager-integration.md#windows-explorer).
 
 ### Linux File Managers
 
@@ -195,12 +193,11 @@ mdo --install-file-manager --set-default
 mdo --uninstall-file-manager
 ```
 
-- The hosted installer registers a visible **mdo Setup** application-menu entry at `~/.local/share/applications/mdo-setup.desktop`; running `mdo-setup` repairs it for Cargo or Homebrew installs. It is separate from the hidden `mdo.desktop` file handler and remains after `mdo --uninstall-file-manager`.
-- `mdo-setup` opens the same first-run setup in a terminal window (your `$TERMINAL` or a known emulator such as `gnome-terminal`, `konsole`, or `xterm`); if none is found it shows a `zenity`/`kdialog`/`yad` notice pointing to `mdo --setup`.
-- Most XDG file managers show **Open With -> Open as HTML** for Markdown files.
-- GNOME Files/Nautilus uses the same Open With entry; no duplicate Scripts item is installed.
-- With `--set-default`, double-clicking Markdown files launches the browser.
-- Launching `mdo-open` with no file opens `mdo-setup` when present.
+- Adds **Open With -> Open as HTML** in XDG file managers (and sets the default Markdown handler with `--set-default`).
+- The hosted installer also registers a separate **mdo Setup** menu launcher that stays installed after `mdo --uninstall-file-manager`.
+- `mdo-setup` runs inline inside a terminal or opens a detected terminal emulator when launched from a GUI.
+
+See [Linux implementation details](file-manager-integration.md#linux-file-managers).
 
 ### macOS Finder
 
@@ -241,8 +238,12 @@ Release notes, architecture decisions, source code, and package metadata are all
 | Custom CSS | [custom-css.md](custom-css.md) |
 | Faux browser window how-to | [faux-browser-window.md](faux-browser-window.md) |
 | Maintaining | [maintaining.md](maintaining.md) |
+| Rename ADR | [adr/0001-rename-to-mdo.md](adr/0001-rename-to-mdo.md) |
 | Distribution ADR | [adr/0002-distribution-strategy.md](adr/0002-distribution-strategy.md) |
 | Tooling ADR | [adr/0003-keep-python-metrics-tooling.md](adr/0003-keep-python-metrics-tooling.md) |
+| Setup launcher ADR | [adr/0004-state-aware-setup-launcher.md](adr/0004-state-aware-setup-launcher.md) |
+| Security policy | [SECURITY.md](https://github.com/maphew/mdo/blob/main/SECURITY.md) |
+| Contributing | [CONTRIBUTING.md](https://github.com/maphew/mdo/blob/main/CONTRIBUTING.md) |
 | docs.rs | [docs.rs/mdo-cli](https://docs.rs/mdo-cli) |
 | Issues | [github.com/maphew/mdo/issues](https://github.com/maphew/mdo/issues) |
 

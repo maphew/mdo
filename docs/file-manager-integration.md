@@ -46,8 +46,11 @@ right-click a `.md` file → **Open with → Choose another app** → pick
 **Open as HTML** → tick **Always use this app**. Windows requires that last
 step to be done interactively.
 
-Rerunning the installer is safe: it detects its own existing registration and
-keeps setup idempotent.
+Rerunning `mdo --install-file-manager` is safe: it overwrites mdo's own
+per-user registration idempotently. Interactive `mdo --setup` checks for mdo's
+existing registration (`HKCU\Software\Classes\mdo.md\shell\open\command` on
+Windows; `mdo.desktop` on Linux) and offers to leave it unchanged (default) or
+reinstall.
 
 ### Windows implementation details
 
@@ -58,10 +61,14 @@ keeps setup idempotent.
   for normal console binaries. If only `mdo.exe` is present, the installer
   registers `mdo.exe --open "%1"` directly, so a single downloaded executable
   is enough.
-- The Windows binaries embed the mdo icon; the installer also writes that
-  icon to a per-user path and registers both `mdo.exe` and `mdo-open.exe`
+- The Windows binaries embed the mdo icon; `mdo --install-file-manager` also
+  writes that icon to `%LOCALAPPDATA%\mdo\mdo.ico` (falling back to
+  `%APPDATA%\mdo\mdo.ico`) and registers both `mdo.exe` and `mdo-open.exe`
   with the friendly app name **Open as HTML**, so Windows "Open with"
   surfaces never expose the wrapper binary name.
+- `mdo --uninstall-file-manager` removes mdo's HKCU entries, the installed
+  icon, and legacy `Preview with mdo`, `Render with mdo`, and `md2htmlx`
+  registry entries.
 - `mdo-setup.exe` — and `mdo-open.exe` launched directly with no file —
   opens the guided setup in a fresh Windows Terminal (`wt`) window using the
   **One Half Light** color scheme, centered on the active display, falling
@@ -95,31 +102,46 @@ Result after install:
 
 ### Linux implementation details
 
-- The installer writes `~/.local/share/applications/mdo.desktop`, whose
+- Paths respect `XDG_DATA_HOME` (default `~/.local/share`) and
+  `XDG_CONFIG_HOME` (default `~/.config`).
+- The installer writes `$XDG_DATA_HOME/applications/mdo.desktop`, whose
   command is the current binary plus `--open %f`, and a small `Ⓜ` SVG icon
-  under `~/.local/share/icons/hicolor/scalable/apps/mdo.svg`. The desktop
+  under `$XDG_DATA_HOME/icons/hicolor/scalable/apps/mdo.svg`. The desktop
   entry is named **Open as HTML**, so file managers show an action-oriented
   entry instead of a tool-name-only entry.
+- With `--set-default`, the installer runs `xdg-mime default mdo.desktop` for
+  `text/markdown` and `text/x-markdown`; if `xdg-mime` is missing or fails, it
+  prints the manual command to run instead.
 - Rerunning the installer also removes older Nautilus Scripts entries named
-  **Preview with mdo** or **Render with mdo**.
+  **Open as HTML**, **Preview with mdo**, or **Render with mdo** under
+  `$XDG_DATA_HOME/nautilus/scripts`.
 - The hosted Linux installer also writes the separate, visible
-  `~/.local/share/applications/mdo-setup.desktop` launcher (**mdo Setup** in
-  application menus). It has no MIME types and remains installed if you run
+  `$XDG_DATA_HOME/applications/mdo-setup.desktop` launcher (**mdo Setup** in
+  application menus) by calling `mdo-setup --register-launcher-only`. It has
+  no MIME types and remains installed if you run
   `mdo --uninstall-file-manager`; that command only removes the hidden
-  **Open as HTML** file-handler integration.
-- `mdo-setup` opens the first-run setup in a terminal window: your
-  `$TERMINAL`, or a known terminal emulator (`gnome-terminal`, `konsole`,
-  `xterm`, and others). If none is found it shows a
+  **Open as HTML** file-handler integration and strips `mdo.desktop` from
+  per-user `mimeapps.list` files.
+- When `mdo-setup` is run inside an interactive terminal (TTY), it runs
+  `mdo --setup` inline in the same terminal. When launched without a terminal
+  (application menu or file manager), it opens `$TERMINAL` (if recognized) or
+  the first installed emulator from `gnome-terminal`, `konsole`,
+  `xfce4-terminal`, `mate-terminal`, `kitty`, `alacritty`, `wezterm`, `foot`,
+  `xterm`, and `x-terminal-emulator`; if none is found it shows a
   `zenity`/`kdialog`/`yad` notice pointing you to `mdo --setup`. Running
-  `mdo-setup` repairs its per-user application-menu entry if needed — useful
+  `mdo-setup` repairs its per-user application-menu entry if needed - useful
   after a Cargo or Homebrew install.
 - Launching `mdo-open` directly with no file opens `mdo-setup` when the
   setup helper is present.
+- When opening the rendered HTML, `mdo --open` tries `xdg-open`, `gio open`,
+  `gnome-open`, `kde-open5`, `kde-open`, and `wslview` in order.
 
 ## macOS Finder quick action
 
-mdo does not ship a macOS installer yet, but Finder can run `mdo --open`
-through a per-user Automator Quick Action. Apple documents Quick Action
+mdo does not ship a macOS installer yet (the macOS universal archive includes
+`mdo-open` as a passthrough to `mdo --open`, and does not ship `mdo-setup`; if
+built via Cargo on macOS, `mdo-setup` exits `2` and points to `mdo --setup`),
+but Finder can run `mdo --open` through a per-user Automator Quick Action. Apple documents Quick Action
 workflows and shell-script actions in the Automator User Guide:
 
 - [Quick Action workflows](https://support.apple.com/en-by/guide/automator/use-quick-action-workflows-aut73234890a/2.10/mac/15.0)

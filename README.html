@@ -3,10 +3,1159 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="mdo 0.6.1">
+<meta name="generator" content="mdo 0.6.3">
 <title>Open Markdown as HTML</title>
 <style>
 :root{--sans-font:-apple-system,BlinkMacSystemFont,"Avenir Next",Avenir,"Nimbus Sans L",Roboto,"Noto Sans","Segoe UI",Arial,Helvetica,"Helvetica Neue",sans-serif;--mono-font:Consolas,Menlo,Monaco,"Andale Mono","Ubuntu Mono",monospace;--standard-border-radius:5px;--border-width:1px;--bg:#fff;--accent-bg:#f5f7ff;--text:#212121;--text-light:#585858;--border:#898ea4;--accent:#0d47a1;--accent-hover:#1266e2;--accent-text:var(--bg);--code:#d81b60;--preformatted:#444;--marked:#fd3;--disabled:#efefef}@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#212121;--accent-bg:#2b2b2b;--text:#dcdcdc;--text-light:#ababab;--accent:#ffb300;--accent-hover:#ffe099;--accent-text:var(--bg);--code:#f06292;--preformatted:#ccc;--disabled:#111}img,video{opacity:.8}}*,:before,:after{box-sizing:border-box}textarea,select,input,progress{-webkit-appearance:none;-moz-appearance:none;appearance:none}html{font-family:var(--sans-font);scroll-behavior:smooth}body{color:var(--text);background-color:var(--bg);grid-template-columns:1fr min(45rem,90%) 1fr;margin:0;font-size:1.15rem;line-height:1.5;display:grid}body>*{grid-column:2}body>header{background-color:var(--accent-bg);border-bottom:var(--border-width)solid var(--border);text-align:center;grid-column:1/-1;padding:0 .5rem 2rem}body>header>:only-child{margin-block-start:2rem}body>header h1{max-width:1200px;margin:1rem auto}body>header p{max-width:40rem;margin:1rem auto}main{padding-top:1.5rem}body>footer{color:var(--text-light);text-align:center;border-top:var(--border-width)solid var(--border);margin-top:4rem;padding:2rem 1rem 1.5rem;font-size:.9rem}h1{font-size:3rem}h2{margin-top:3rem;font-size:2.6rem}h3{margin-top:3rem;font-size:2rem}h4{font-size:1.44rem}h5{font-size:1.15rem}h6{font-size:.96rem}p{margin:1.5rem 0}p,h1,h2,h3,h4,h5,h6{overflow-wrap:break-word}h1,h2,h3{line-height:1.1}@media only screen and (width<=720px){h1{font-size:2.5rem}h2{font-size:2.1rem}h3{font-size:1.75rem}h4{font-size:1.25rem}}a,a:visited{color:var(--accent)}a:hover{text-decoration:none}button,.button,a.button,input[type=submit],input[type=reset],input[type=button]{border:var(--border-width)solid var(--accent);background-color:var(--accent);color:var(--accent-text);padding:.5rem .9rem;line-height:normal;text-decoration:none}.button[aria-disabled=true],input:disabled,textarea:disabled,select:disabled,button[disabled]{cursor:not-allowed;background-color:var(--disabled);border-color:var(--disabled);color:var(--text-light)}input[type=range]{padding:0}abbr[title]{cursor:help;text-decoration-line:underline;text-decoration-style:dotted}button:enabled:hover,.button:not([aria-disabled=true]):hover,input[type=submit]:enabled:hover,input[type=reset]:enabled:hover,input[type=button]:enabled:hover{background-color:var(--accent-hover);border-color:var(--accent-hover);cursor:pointer}.button:focus-visible,button:focus-visible:where(:enabled),input:enabled:focus-visible:where([type=submit],[type=reset],[type=button]){outline:2px solid var(--accent);outline-offset:1px}header nav{padding:1rem 0 0;font-size:1rem;line-height:2}header nav ul,header nav ol{flex-flow:wrap;place-content:space-around center;align-items:center;margin:0;padding:0;list-style-type:none;display:flex}header nav ul li,header nav ol li{display:inline-block}header nav a,header nav a:visited{border:var(--border-width)solid var(--border);border-radius:var(--standard-border-radius);color:var(--text);margin:0 .5rem 1rem;padding:.1rem 1rem;text-decoration:none;display:inline-block}header nav a:hover,header nav a.current,header nav a[aria-current=page],header nav a[aria-current=true]{border-color:var(--accent);color:var(--accent);cursor:pointer}@media only screen and (width<=720px){header nav a{border:none;padding:0;line-height:1;text-decoration:underline}}aside,details,pre,progress{background-color:var(--accent-bg);border:var(--border-width)solid var(--border);border-radius:var(--standard-border-radius);margin-bottom:1rem}aside{float:right;width:30%;margin-inline-start:15px;padding:0 15px;font-size:1rem}[dir=rtl] aside{float:left}@media only screen and (width<=720px){aside{float:none;width:100%;margin-inline-start:0}}article,fieldset,dialog{border:var(--border-width)solid var(--border);border-radius:var(--standard-border-radius);margin-bottom:1rem;padding:1rem}article h2:first-child,section h2:first-child,article h3:first-child,section h3:first-child{margin-top:1rem}section{border-top:var(--border-width)solid var(--border);border-bottom:var(--border-width)solid var(--border);margin:3rem 0;padding:2rem 1rem}section+section,section:first-child{border-top:0;padding-top:0}section+section{margin-top:0}section:last-child{border-bottom:0;padding-bottom:0}details{padding:.7rem 1rem}summary{cursor:pointer;word-break:break-all;margin:-.7rem -1rem;padding:.7rem 1rem;font-weight:700}details[open]>summary+*{margin-top:0}details[open]>summary{margin-bottom:.5rem}details[open]>:last-child{margin-bottom:0}table{border-collapse:collapse;margin:1.5rem 0}figure>table{width:max-content;margin:0}td,th{border:var(--border-width)solid var(--border);text-align:start;padding:.5rem}th{background-color:var(--accent-bg);font-weight:700}tr:nth-child(2n){background-color:var(--accent-bg)}table caption{margin-bottom:.5rem;font-weight:700}textarea,select,input,button,.button{font-size:inherit;border-radius:var(--standard-border-radius);box-shadow:none;max-width:100%;margin-bottom:.5rem;padding:.5em;font-family:inherit;display:inline-block}textarea,select,input{color:var(--text);background-color:var(--bg);border:var(--border-width)solid var(--border)}label{display:block}textarea:not([cols]){width:100%}select:not([multiple]){background-image:linear-gradient(45deg,transparent 49%,var(--text)51%),linear-gradient(135deg,var(--text)51%,transparent 49%);background-position:calc(100% - 15px),calc(100% - 10px);background-repeat:no-repeat;background-size:5px 5px,5px 5px;padding-inline-end:25px}[dir=rtl] select:not([multiple]){background-position:10px,15px}input[type=checkbox],input[type=radio]{vertical-align:middle;width:min-content;position:relative}input[type=checkbox]+label,input[type=radio]+label{display:inline-block}input[type=radio]{border-radius:100%}input[type=checkbox]:checked,input[type=radio]:checked{background-color:var(--accent)}input[type=checkbox]:checked:after{content:" ";border-right:solid var(--bg).08em;border-bottom:solid var(--bg).08em;background-color:#0000;border-radius:0;width:.2em;height:.4em;font-size:1.8em;position:absolute;top:.04em;left:.18em;transform:rotate(45deg)}input[type=radio]:checked:after{content:" ";background-color:var(--bg);border-radius:100%;width:.3em;height:.3em;font-size:1.8em;position:absolute;top:.125em;left:.125em}@media only screen and (width<=720px){textarea,select,input{width:100%}}input[type=color]{height:2.5rem;padding:.2rem}input[type=file]{border:0}hr{height:var(--border-width);background:var(--border);border:none;margin:1rem auto}mark{border-radius:var(--standard-border-radius);background-color:var(--marked);color:#000;padding:2px 5px}mark a{color:#0d47a1}img,video{border-radius:var(--standard-border-radius);max-width:100%;height:auto}figure{margin:0;display:block;overflow-x:auto}figure>img,figure>picture>img{margin-inline:auto;display:block}figcaption{text-align:center;color:var(--text-light);margin-block:1rem;font-size:.9rem;position:sticky;left:0}blockquote{border-inline-start:.35rem solid var(--accent);color:var(--text-light);margin-block:2rem;margin-inline:2rem 0;padding:.4rem .8rem;font-style:italic}cite{color:var(--text-light);font-size:.9rem;font-style:normal}dt{color:var(--text-light)}code,pre,pre span,kbd,samp{font-family:var(--mono-font);color:var(--code)}kbd{color:var(--preformatted);border:var(--border-width)solid var(--preformatted);border-bottom:3px solid var(--preformatted);border-radius:var(--standard-border-radius);padding:.1rem .4rem}pre{max-width:100%;color:var(--preformatted);padding:1rem 1.4rem;overflow:auto}pre code{color:var(--preformatted);background:0 0;margin:0;padding:0}progress{width:100%}progress:indeterminate{background-color:var(--accent-bg)}progress::-webkit-progress-bar{border-radius:var(--standard-border-radius);background-color:var(--accent-bg)}progress::-webkit-progress-value{border-radius:var(--standard-border-radius);background-color:var(--accent)}progress::-moz-progress-bar{border-radius:var(--standard-border-radius);background-color:var(--accent);transition-property:width;transition-duration:.3s}progress:indeterminate::-moz-progress-bar{background-color:var(--accent-bg)}dialog{background-color:var(--bg);max-width:40rem;margin:auto}dialog::backdrop{background-color:var(--bg);opacity:.8}@media only screen and (width<=720px){dialog{max-width:calc(100vw - 2rem)}}sup,sub{vertical-align:baseline;position:relative}sup{top:-.4em}sub{top:.3em}.notice{background:var(--accent-bg);border:var(--border-width)solid var(--border);border-radius:var(--standard-border-radius);margin:2rem 0;padding:1.5rem}@media print{@page{margin:1cm}body{display:block}body>header{background-color:unset}body>header nav,body>footer{display:none}article{border:none;padding:0}a[href^=http]:after{content:" <" attr(href)">"}abbr[title]:after{content:" (" attr(title)")"}a{text-decoration:none}p{widows:3;orphans:3}hr{border-top:var(--border-width)solid var(--border)}mark{border:var(--border-width)solid var(--border)}pre,table,figure,img,svg{break-inside:avoid}pre code{white-space:pre-wrap}}
+
+:root{--alert-note:#0969da;--alert-tip:#1a7f37;--alert-important:#8250df;--alert-warning:#9a6700;--alert-caution:#cf222e}
+@media (prefers-color-scheme: dark){:root{--alert-note:#58a6ff;--alert-tip:#3fb950;--alert-important:#a371f7;--alert-warning:#d29922;--alert-caution:#f85149}}
+:root[data-theme="light"]{--alert-note:#0969da;--alert-tip:#1a7f37;--alert-important:#8250df;--alert-warning:#9a6700;--alert-caution:#cf222e}
+:root[data-theme="dark"]{--alert-note:#58a6ff;--alert-tip:#3fb950;--alert-important:#a371f7;--alert-warning:#d29922;--alert-caution:#f85149}
+blockquote[class^="markdown-alert-"]{--alert-color:var(--accent);border-left:.3rem solid var(--alert-color);background:var(--accent-bg);padding:.75rem 1rem}
+blockquote.markdown-alert-note{--alert-color:var(--alert-note)}blockquote.markdown-alert-tip{--alert-color:var(--alert-tip)}blockquote.markdown-alert-important{--alert-color:var(--alert-important)}blockquote.markdown-alert-warning{--alert-color:var(--alert-warning)}blockquote.markdown-alert-caution{--alert-color:var(--alert-caution)}
+
+/* Syntax highlighting generated by syntect. */
+/*
+ * theme "GitHub" generated by syntect
+ */
+
+:root .mdo-syntect-code {
+ color: #323232;
+ background-color: #ffffff;
+}
+
+:root .mdo-syntect-comment {
+ color: #969896;
+font-style: italic;
+}
+:root .mdo-syntect-string {
+ color: #183691;
+}
+:root .mdo-syntect-regexp-operator {
+ color: #a71d5d;
+}
+:root .mdo-syntect-string.mdo-syntect-regexp.mdo-syntect-characterclass .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-string.mdo-syntect-begin, :root .mdo-syntect-string.mdo-syntect-regexp.mdo-syntect-characterclass .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-string.mdo-syntect-end {
+ color: #a71d5d;
+}
+:root .mdo-syntect-constant.mdo-syntect-numeric {
+ color: #0086b3;
+}
+:root .mdo-syntect-constant.mdo-syntect-language {
+ color: #0086b3;
+}
+:root .mdo-syntect-constant.mdo-syntect-character, :root .mdo-syntect-constant.mdo-syntect-other, :root .mdo-syntect-variable.mdo-syntect-other.mdo-syntect-constant {
+ color: #0086b3;
+}
+:root .mdo-syntect-variable {
+ color: #323232;
+}
+:root .mdo-syntect-keyword {
+ color: #a71d5d;
+font-weight: bold;
+}
+:root .mdo-syntect-bitwise-operator {
+ color: #a71d5d;
+font-weight: bold;
+}
+:root .mdo-syntect-storage {
+ color: #a71d5d;
+font-weight: bold;
+}
+:root .mdo-syntect-storage.mdo-syntect-type {
+ color: #a71d5d;
+font-weight: bold;
+}
+:root .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-class {
+ color: #0086b3;
+}
+:root .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-inherited-class {
+ color: #0086b3;
+}
+:root .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-function {
+ color: #795da3;
+font-weight: bold;
+}
+:root .mdo-syntect-variable.mdo-syntect-parameter {
+ color: #323232;
+}
+:root .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-tag {
+ color: #63a35c;
+}
+:root .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-attribute-name {
+ color: #795da3;
+}
+:root .mdo-syntect-support.mdo-syntect-function {
+ color: #62a35c;
+}
+:root .mdo-syntect-support.mdo-syntect-constant {
+ color: #0086b3;
+}
+:root .mdo-syntect-support.mdo-syntect-type, :root .mdo-syntect-support.mdo-syntect-class {
+ color: #0086b3;
+}
+:root .mdo-syntect-support.mdo-syntect-other.mdo-syntect-variable {
+ color: #323232;
+}
+:root .mdo-syntect-invalid, :root .mdo-syntect-invalid.mdo-syntect-illegal, :root .mdo-syntect-invalid.mdo-syntect-deprecated {
+ color: #b52a1d;
+ background-color: #f5f5f5;
+font-weight: bold;
+}
+:root .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-filename.mdo-syntect-find-in-files {
+ color: #323232;
+font-weight: bold;
+}
+:root .mdo-syntect-constant.mdo-syntect-numeric.mdo-syntect-line-number.mdo-syntect-find-in-files, :root .mdo-syntect-constant.mdo-syntect-numeric.mdo-syntect-line-number.mdo-syntect-match.mdo-syntect-find-in-files {
+ color: #b3b3b3;
+}
+:root .mdo-syntect-meta.mdo-syntect-diff.mdo-syntect-header {
+ color: #969896;
+ background-color: #ffffff;
+font-style: italic;
+}
+:root .mdo-syntect-meta.mdo-syntect-diff.mdo-syntect-header .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-from-file.mdo-syntect-diff {
+ color: #bd2c00;
+ background-color: #ffecec;
+font-weight: bold;
+font-style: italic;
+}
+:root .mdo-syntect-meta.mdo-syntect-diff.mdo-syntect-header .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-to-file.mdo-syntect-diff {
+ color: #55a532;
+ background-color: #eaffea;
+font-weight: bold;
+font-style: italic;
+}
+:root .mdo-syntect-meta.mdo-syntect-diff.mdo-syntect-range {
+ color: #969896;
+font-weight: bold;
+font-style: italic;
+}
+:root .mdo-syntect-markup.mdo-syntect-deleted {
+ background-color: #ffecec;
+}
+:root .mdo-syntect-markup.mdo-syntect-deleted .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-inserted {
+ color: #bd2c00;
+font-weight: bold;
+}
+:root .mdo-syntect-markup.mdo-syntect-inserted {
+ background-color: #eaffea;
+}
+:root .mdo-syntect-markup.mdo-syntect-inserted .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-inserted {
+ color: #55a532;
+font-weight: bold;
+}
+:root .mdo-syntect-markup.mdo-syntect-deleted.mdo-syntect-git_gutter {
+ color: #bd2c00;
+}
+:root .mdo-syntect-markup.mdo-syntect-inserted.mdo-syntect-git_gutter {
+ color: #55a532;
+}
+:root .mdo-syntect-markup.mdo-syntect-changed.mdo-syntect-git_gutter {
+ color: #0086b3;
+}
+:root .mdo-syntect-markup.mdo-syntect-ignored.mdo-syntect-git_gutter {
+ color: #b3b3b3;
+}
+:root .mdo-syntect-markup.mdo-syntect-untracked.mdo-syntect-git_gutter {
+ color: #b3b3b3;
+}
+:root .mdo-syntect-source.mdo-syntect-css .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-entity {
+ color: #323232;
+}
+:root .mdo-syntect-source.mdo-syntect-css .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-attribute-name.mdo-syntect-pseudo-class, :root .mdo-syntect-source.mdo-syntect-css .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-attribute-name.mdo-syntect-pseudo-element {
+ color: #a71d5d;
+}
+:root .mdo-syntect-source.mdo-syntect-css .mdo-syntect-meta.mdo-syntect-value, :root .mdo-syntect-source.mdo-syntect-css .mdo-syntect-support.mdo-syntect-constant, :root .mdo-syntect-source.mdo-syntect-css .mdo-syntect-support.mdo-syntect-function {
+ color: #323232;
+}
+:root .mdo-syntect-source.mdo-syntect-css .mdo-syntect-constant.mdo-syntect-other.mdo-syntect-color {
+ color: #ed6a43;
+}
+:root .mdo-syntect-source.mdo-syntect-scss .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-entity {
+ color: #323232;
+}
+:root .mdo-syntect-source.mdo-syntect-scss .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-attribute-name.mdo-syntect-pseudo-class, :root .mdo-syntect-source.mdo-syntect-scss .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-attribute-name.mdo-syntect-pseudo-element {
+ color: #a71d5d;
+}
+:root .mdo-syntect-source.mdo-syntect-scss .mdo-syntect-support.mdo-syntect-constant.mdo-syntect-property-value, :root .mdo-syntect-source.mdo-syntect-scss .mdo-syntect-support.mdo-syntect-function {
+ color: #323232;
+}
+:root .mdo-syntect-source.mdo-syntect-scss .mdo-syntect-variable {
+ color: #a71d5d;
+}
+:root .mdo-syntect-variable.mdo-syntect-language.mdo-syntect-this.mdo-syntect-js {
+ color: #ed6a43;
+}
+:root .mdo-syntect-source.mdo-syntect-js .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-function {
+ color: #323232;
+}
+:root .mdo-syntect-source.mdo-syntect-js .mdo-syntect-meta.mdo-syntect-function .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-function, :root .mdo-syntect-source.mdo-syntect-js .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-function .mdo-syntect-meta.mdo-syntect-function {
+ color: #795da3;
+font-weight: bold;
+}
+:root .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-type.mdo-syntect-new.mdo-syntect-js {
+ color: #795da3;
+}
+:root .mdo-syntect-variable.mdo-syntect-language.mdo-syntect-prototype.mdo-syntect-js {
+ color: #0086b3;
+}
+:root .mdo-syntect-source.mdo-syntect-js .mdo-syntect-support.mdo-syntect-function {
+ color: #0086b3;
+}
+:root .mdo-syntect-support.mdo-syntect-type.mdo-syntect-object.mdo-syntect-console.mdo-syntect-js {
+ color: #795da3;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root .mdo-syntect-source.mdo-syntect-python .mdo-syntect-keyword {
+font-weight: bold;
+}
+:root .mdo-syntect-source.mdo-syntect-python .mdo-syntect-storage {
+font-weight: bold;
+}
+:root .mdo-syntect-source.mdo-syntect-python .mdo-syntect-storage.mdo-syntect-type {
+font-weight: bold;
+}
+:root .mdo-syntect-source.mdo-syntect-python .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-function {
+ color: #323232;
+font-weight: bold;
+}
+:root .mdo-syntect-source.mdo-syntect-php .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-type.mdo-syntect-class {
+ color: #323232;
+font-weight: bold;
+}
+:root .mdo-syntect-variable.mdo-syntect-language.mdo-syntect-ruby {
+ color: #ed6a43;
+}
+:root .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-type.mdo-syntect-module.mdo-syntect-ruby {
+ color: #795da3;
+font-weight: bold;
+}
+:root .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-type.mdo-syntect-class.mdo-syntect-ruby {
+ color: #795da3;
+font-weight: bold;
+}
+:root .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-inherited-class.mdo-syntect-ruby {
+ color: #795da3;
+font-weight: bold;
+}
+:root .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-punctuation.mdo-syntect-definition {
+ color: #a71d5d;
+}
+:root .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-meta.mdo-syntect-separator {
+ color: #b3b3b3;
+}
+:root .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-markup.mdo-syntect-heading {
+font-weight: bold;
+}
+:root .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-markup.mdo-syntect-raw.mdo-syntect-block {
+ color: #323232;
+}
+:root .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-markup.mdo-syntect-raw.mdo-syntect-inline {
+ color: #323232;
+}
+:root .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-meta.mdo-syntect-link, :root .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-meta.mdo-syntect-image {
+ color: #4183c4;
+}
+:root .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-markup.mdo-syntect-underline.mdo-syntect-link, :root .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-constant.mdo-syntect-other.mdo-syntect-reference {
+font-style: italic;
+}
+:root .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-markup.mdo-syntect-list {
+ color: #ed6a43;
+}
+:root .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-markup.mdo-syntect-bold {
+font-weight: bold;
+}
+:root .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-markup.mdo-syntect-italic {
+font-style: italic;
+}
+:root .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-markup.mdo-syntect-bold .mdo-syntect-markup.mdo-syntect-italic {
+font-weight: bold;
+font-style: italic;
+}
+:root .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-markup.mdo-syntect-italic .mdo-syntect-markup.mdo-syntect-bold {
+font-weight: bold;
+font-style: italic;
+}
+
+@media (prefers-color-scheme: dark) {
+/*
+ * theme "Base16 Ocean Dark" generated by syntect
+ */
+
+:root .mdo-syntect-code {
+ color: #c0c5ce;
+ background-color: #2b303b;
+}
+
+:root .mdo-syntect-variable.mdo-syntect-parameter.mdo-syntect-function {
+ color: #c0c5ce;
+}
+:root .mdo-syntect-comment, :root .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-comment {
+ color: #65737e;
+}
+:root .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-string, :root .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-variable, :root .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-string, :root .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-parameters, :root .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-string, :root .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-array {
+ color: #c0c5ce;
+}
+:root .mdo-syntect-none {
+ color: #c0c5ce;
+}
+:root .mdo-syntect-keyword.mdo-syntect-operator {
+ color: #c0c5ce;
+}
+:root .mdo-syntect-keyword {
+ color: #b48ead;
+}
+:root .mdo-syntect-variable, :root .mdo-syntect-variable.mdo-syntect-other.mdo-syntect-dollar.mdo-syntect-only.mdo-syntect-js {
+ color: #bf616a;
+}
+:root .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-function, :root .mdo-syntect-meta.mdo-syntect-require, :root .mdo-syntect-support.mdo-syntect-function.mdo-syntect-any-method, :root .mdo-syntect-variable.mdo-syntect-function {
+ color: #8fa1b3;
+}
+:root .mdo-syntect-support.mdo-syntect-class, :root .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-class, :root .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-type.mdo-syntect-class {
+ color: #ebcb8b;
+}
+:root .mdo-syntect-meta.mdo-syntect-class {
+ color: #eff1f5;
+}
+:root .mdo-syntect-keyword.mdo-syntect-other.mdo-syntect-special-method {
+ color: #8fa1b3;
+}
+:root .mdo-syntect-storage {
+ color: #b48ead;
+}
+:root .mdo-syntect-support.mdo-syntect-function {
+ color: #96b5b4;
+}
+:root .mdo-syntect-string, :root .mdo-syntect-constant.mdo-syntect-other.mdo-syntect-symbol, :root .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-inherited-class {
+ color: #a3be8c;
+}
+:root .mdo-syntect-constant.mdo-syntect-numeric {
+ color: #d08770;
+}
+:root .mdo-syntect-none {
+ color: #d08770;
+}
+:root .mdo-syntect-none {
+ color: #d08770;
+}
+:root .mdo-syntect-constant {
+ color: #d08770;
+}
+:root .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-tag {
+ color: #bf616a;
+}
+:root .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-attribute-name {
+ color: #d08770;
+}
+:root .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-attribute-name.mdo-syntect-id, :root .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-entity {
+ color: #8fa1b3;
+}
+:root .mdo-syntect-meta.mdo-syntect-selector {
+ color: #b48ead;
+}
+:root .mdo-syntect-none {
+ color: #d08770;
+}
+:root .mdo-syntect-markup.mdo-syntect-heading .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-heading, :root .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-section {
+ color: #8fa1b3;
+}
+:root .mdo-syntect-keyword.mdo-syntect-other.mdo-syntect-unit {
+ color: #d08770;
+}
+:root .mdo-syntect-markup.mdo-syntect-bold, :root .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-bold {
+ color: #ebcb8b;
+font-weight: bold;
+}
+:root .mdo-syntect-markup.mdo-syntect-italic, :root .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-italic {
+ color: #b48ead;
+font-style: italic;
+}
+:root .mdo-syntect-markup.mdo-syntect-raw.mdo-syntect-inline {
+ color: #a3be8c;
+}
+:root .mdo-syntect-string.mdo-syntect-other.mdo-syntect-link {
+ color: #bf616a;
+}
+:root .mdo-syntect-meta.mdo-syntect-link {
+ color: #d08770;
+}
+:root .mdo-syntect-meta.mdo-syntect-image {
+ color: #d08770;
+}
+:root .mdo-syntect-markup.mdo-syntect-list {
+ color: #bf616a;
+}
+:root .mdo-syntect-markup.mdo-syntect-quote {
+ color: #d08770;
+}
+:root .mdo-syntect-meta.mdo-syntect-separator {
+ color: #c0c5ce;
+ background-color: #4f5b66;
+}
+:root .mdo-syntect-markup.mdo-syntect-inserted, :root .mdo-syntect-markup.mdo-syntect-inserted.mdo-syntect-git_gutter {
+ color: #a3be8c;
+}
+:root .mdo-syntect-markup.mdo-syntect-deleted, :root .mdo-syntect-markup.mdo-syntect-deleted.mdo-syntect-git_gutter {
+ color: #bf616a;
+}
+:root .mdo-syntect-markup.mdo-syntect-changed, :root .mdo-syntect-markup.mdo-syntect-changed.mdo-syntect-git_gutter {
+ color: #b48ead;
+}
+:root .mdo-syntect-markup.mdo-syntect-ignored, :root .mdo-syntect-markup.mdo-syntect-ignored.mdo-syntect-git_gutter {
+ color: #4f5b66;
+}
+:root .mdo-syntect-markup.mdo-syntect-untracked, :root .mdo-syntect-markup.mdo-syntect-untracked.mdo-syntect-git_gutter {
+ color: #4f5b66;
+}
+:root .mdo-syntect-constant.mdo-syntect-other.mdo-syntect-color {
+ color: #96b5b4;
+}
+:root .mdo-syntect-string.mdo-syntect-regexp {
+ color: #96b5b4;
+}
+:root .mdo-syntect-constant.mdo-syntect-character.mdo-syntect-escape {
+ color: #96b5b4;
+}
+:root .mdo-syntect-punctuation.mdo-syntect-section.mdo-syntect-embedded, :root .mdo-syntect-variable.mdo-syntect-interpolation {
+ color: #ab7967;
+}
+:root .mdo-syntect-invalid.mdo-syntect-illegal {
+ color: #2b303b;
+ background-color: #bf616a;
+}
+:root .mdo-syntect-markup.mdo-syntect-deleted.mdo-syntect-git_gutter {
+ color: #f92672;
+}
+:root .mdo-syntect-markup.mdo-syntect-inserted.mdo-syntect-git_gutter {
+ color: #a6e22e;
+}
+:root .mdo-syntect-markup.mdo-syntect-changed.mdo-syntect-git_gutter {
+ color: #967efb;
+}
+:root .mdo-syntect-markup.mdo-syntect-ignored.mdo-syntect-git_gutter {
+ color: #565656;
+}
+:root .mdo-syntect-markup.mdo-syntect-untracked.mdo-syntect-git_gutter {
+ color: #565656;
+}
+
+}
+/*
+ * theme "GitHub" generated by syntect
+ */
+
+:root[data-theme="light"] .mdo-syntect-code {
+ color: #323232;
+ background-color: #ffffff;
+}
+
+:root[data-theme="light"] .mdo-syntect-comment {
+ color: #969896;
+font-style: italic;
+}
+:root[data-theme="light"] .mdo-syntect-string {
+ color: #183691;
+}
+:root[data-theme="light"] .mdo-syntect-regexp-operator {
+ color: #a71d5d;
+}
+:root[data-theme="light"] .mdo-syntect-string.mdo-syntect-regexp.mdo-syntect-characterclass .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-string.mdo-syntect-begin, :root[data-theme="light"] .mdo-syntect-string.mdo-syntect-regexp.mdo-syntect-characterclass .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-string.mdo-syntect-end {
+ color: #a71d5d;
+}
+:root[data-theme="light"] .mdo-syntect-constant.mdo-syntect-numeric {
+ color: #0086b3;
+}
+:root[data-theme="light"] .mdo-syntect-constant.mdo-syntect-language {
+ color: #0086b3;
+}
+:root[data-theme="light"] .mdo-syntect-constant.mdo-syntect-character, :root[data-theme="light"] .mdo-syntect-constant.mdo-syntect-other, :root[data-theme="light"] .mdo-syntect-variable.mdo-syntect-other.mdo-syntect-constant {
+ color: #0086b3;
+}
+:root[data-theme="light"] .mdo-syntect-variable {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-keyword {
+ color: #a71d5d;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-bitwise-operator {
+ color: #a71d5d;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-storage {
+ color: #a71d5d;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-storage.mdo-syntect-type {
+ color: #a71d5d;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-class {
+ color: #0086b3;
+}
+:root[data-theme="light"] .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-inherited-class {
+ color: #0086b3;
+}
+:root[data-theme="light"] .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-function {
+ color: #795da3;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-variable.mdo-syntect-parameter {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-tag {
+ color: #63a35c;
+}
+:root[data-theme="light"] .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-attribute-name {
+ color: #795da3;
+}
+:root[data-theme="light"] .mdo-syntect-support.mdo-syntect-function {
+ color: #62a35c;
+}
+:root[data-theme="light"] .mdo-syntect-support.mdo-syntect-constant {
+ color: #0086b3;
+}
+:root[data-theme="light"] .mdo-syntect-support.mdo-syntect-type, :root[data-theme="light"] .mdo-syntect-support.mdo-syntect-class {
+ color: #0086b3;
+}
+:root[data-theme="light"] .mdo-syntect-support.mdo-syntect-other.mdo-syntect-variable {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-invalid, :root[data-theme="light"] .mdo-syntect-invalid.mdo-syntect-illegal, :root[data-theme="light"] .mdo-syntect-invalid.mdo-syntect-deprecated {
+ color: #b52a1d;
+ background-color: #f5f5f5;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-filename.mdo-syntect-find-in-files {
+ color: #323232;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-constant.mdo-syntect-numeric.mdo-syntect-line-number.mdo-syntect-find-in-files, :root[data-theme="light"] .mdo-syntect-constant.mdo-syntect-numeric.mdo-syntect-line-number.mdo-syntect-match.mdo-syntect-find-in-files {
+ color: #b3b3b3;
+}
+:root[data-theme="light"] .mdo-syntect-meta.mdo-syntect-diff.mdo-syntect-header {
+ color: #969896;
+ background-color: #ffffff;
+font-style: italic;
+}
+:root[data-theme="light"] .mdo-syntect-meta.mdo-syntect-diff.mdo-syntect-header .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-from-file.mdo-syntect-diff {
+ color: #bd2c00;
+ background-color: #ffecec;
+font-weight: bold;
+font-style: italic;
+}
+:root[data-theme="light"] .mdo-syntect-meta.mdo-syntect-diff.mdo-syntect-header .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-to-file.mdo-syntect-diff {
+ color: #55a532;
+ background-color: #eaffea;
+font-weight: bold;
+font-style: italic;
+}
+:root[data-theme="light"] .mdo-syntect-meta.mdo-syntect-diff.mdo-syntect-range {
+ color: #969896;
+font-weight: bold;
+font-style: italic;
+}
+:root[data-theme="light"] .mdo-syntect-markup.mdo-syntect-deleted {
+ background-color: #ffecec;
+}
+:root[data-theme="light"] .mdo-syntect-markup.mdo-syntect-deleted .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-inserted {
+ color: #bd2c00;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-markup.mdo-syntect-inserted {
+ background-color: #eaffea;
+}
+:root[data-theme="light"] .mdo-syntect-markup.mdo-syntect-inserted .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-inserted {
+ color: #55a532;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-markup.mdo-syntect-deleted.mdo-syntect-git_gutter {
+ color: #bd2c00;
+}
+:root[data-theme="light"] .mdo-syntect-markup.mdo-syntect-inserted.mdo-syntect-git_gutter {
+ color: #55a532;
+}
+:root[data-theme="light"] .mdo-syntect-markup.mdo-syntect-changed.mdo-syntect-git_gutter {
+ color: #0086b3;
+}
+:root[data-theme="light"] .mdo-syntect-markup.mdo-syntect-ignored.mdo-syntect-git_gutter {
+ color: #b3b3b3;
+}
+:root[data-theme="light"] .mdo-syntect-markup.mdo-syntect-untracked.mdo-syntect-git_gutter {
+ color: #b3b3b3;
+}
+:root[data-theme="light"] .mdo-syntect-source.mdo-syntect-css .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-entity {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-source.mdo-syntect-css .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-attribute-name.mdo-syntect-pseudo-class, :root[data-theme="light"] .mdo-syntect-source.mdo-syntect-css .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-attribute-name.mdo-syntect-pseudo-element {
+ color: #a71d5d;
+}
+:root[data-theme="light"] .mdo-syntect-source.mdo-syntect-css .mdo-syntect-meta.mdo-syntect-value, :root[data-theme="light"] .mdo-syntect-source.mdo-syntect-css .mdo-syntect-support.mdo-syntect-constant, :root[data-theme="light"] .mdo-syntect-source.mdo-syntect-css .mdo-syntect-support.mdo-syntect-function {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-source.mdo-syntect-css .mdo-syntect-constant.mdo-syntect-other.mdo-syntect-color {
+ color: #ed6a43;
+}
+:root[data-theme="light"] .mdo-syntect-source.mdo-syntect-scss .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-entity {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-source.mdo-syntect-scss .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-attribute-name.mdo-syntect-pseudo-class, :root[data-theme="light"] .mdo-syntect-source.mdo-syntect-scss .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-attribute-name.mdo-syntect-pseudo-element {
+ color: #a71d5d;
+}
+:root[data-theme="light"] .mdo-syntect-source.mdo-syntect-scss .mdo-syntect-support.mdo-syntect-constant.mdo-syntect-property-value, :root[data-theme="light"] .mdo-syntect-source.mdo-syntect-scss .mdo-syntect-support.mdo-syntect-function {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-source.mdo-syntect-scss .mdo-syntect-variable {
+ color: #a71d5d;
+}
+:root[data-theme="light"] .mdo-syntect-variable.mdo-syntect-language.mdo-syntect-this.mdo-syntect-js {
+ color: #ed6a43;
+}
+:root[data-theme="light"] .mdo-syntect-source.mdo-syntect-js .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-function {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-source.mdo-syntect-js .mdo-syntect-meta.mdo-syntect-function .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-function, :root[data-theme="light"] .mdo-syntect-source.mdo-syntect-js .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-function .mdo-syntect-meta.mdo-syntect-function {
+ color: #795da3;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-type.mdo-syntect-new.mdo-syntect-js {
+ color: #795da3;
+}
+:root[data-theme="light"] .mdo-syntect-variable.mdo-syntect-language.mdo-syntect-prototype.mdo-syntect-js {
+ color: #0086b3;
+}
+:root[data-theme="light"] .mdo-syntect-source.mdo-syntect-js .mdo-syntect-support.mdo-syntect-function {
+ color: #0086b3;
+}
+:root[data-theme="light"] .mdo-syntect-support.mdo-syntect-type.mdo-syntect-object.mdo-syntect-console.mdo-syntect-js {
+ color: #795da3;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #183691;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-json .mdo-syntect-meta.mdo-syntect-structure.mdo-syntect-dictionary.mdo-syntect-value.mdo-syntect-json .mdo-syntect-string.mdo-syntect-quoted.mdo-syntect-double.mdo-syntect-json {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-source.mdo-syntect-python .mdo-syntect-keyword {
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-source.mdo-syntect-python .mdo-syntect-storage {
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-source.mdo-syntect-python .mdo-syntect-storage.mdo-syntect-type {
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-source.mdo-syntect-python .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-function {
+ color: #323232;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-source.mdo-syntect-php .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-type.mdo-syntect-class {
+ color: #323232;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-variable.mdo-syntect-language.mdo-syntect-ruby {
+ color: #ed6a43;
+}
+:root[data-theme="light"] .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-type.mdo-syntect-module.mdo-syntect-ruby {
+ color: #795da3;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-type.mdo-syntect-class.mdo-syntect-ruby {
+ color: #795da3;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-inherited-class.mdo-syntect-ruby {
+ color: #795da3;
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-punctuation.mdo-syntect-definition {
+ color: #a71d5d;
+}
+:root[data-theme="light"] .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-meta.mdo-syntect-separator {
+ color: #b3b3b3;
+}
+:root[data-theme="light"] .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-markup.mdo-syntect-heading {
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-markup.mdo-syntect-raw.mdo-syntect-block {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-markup.mdo-syntect-raw.mdo-syntect-inline {
+ color: #323232;
+}
+:root[data-theme="light"] .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-meta.mdo-syntect-link, :root[data-theme="light"] .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-meta.mdo-syntect-image {
+ color: #4183c4;
+}
+:root[data-theme="light"] .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-markup.mdo-syntect-underline.mdo-syntect-link, :root[data-theme="light"] .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-constant.mdo-syntect-other.mdo-syntect-reference {
+font-style: italic;
+}
+:root[data-theme="light"] .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-markup.mdo-syntect-list {
+ color: #ed6a43;
+}
+:root[data-theme="light"] .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-markup.mdo-syntect-bold {
+font-weight: bold;
+}
+:root[data-theme="light"] .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-markup.mdo-syntect-italic {
+font-style: italic;
+}
+:root[data-theme="light"] .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-markup.mdo-syntect-bold .mdo-syntect-markup.mdo-syntect-italic {
+font-weight: bold;
+font-style: italic;
+}
+:root[data-theme="light"] .mdo-syntect-text.mdo-syntect-html.mdo-syntect-markdown .mdo-syntect-markup.mdo-syntect-italic .mdo-syntect-markup.mdo-syntect-bold {
+font-weight: bold;
+font-style: italic;
+}
+
+/*
+ * theme "Base16 Ocean Dark" generated by syntect
+ */
+
+:root[data-theme="dark"] .mdo-syntect-code {
+ color: #c0c5ce;
+ background-color: #2b303b;
+}
+
+:root[data-theme="dark"] .mdo-syntect-variable.mdo-syntect-parameter.mdo-syntect-function {
+ color: #c0c5ce;
+}
+:root[data-theme="dark"] .mdo-syntect-comment, :root[data-theme="dark"] .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-comment {
+ color: #65737e;
+}
+:root[data-theme="dark"] .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-string, :root[data-theme="dark"] .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-variable, :root[data-theme="dark"] .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-string, :root[data-theme="dark"] .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-parameters, :root[data-theme="dark"] .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-string, :root[data-theme="dark"] .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-array {
+ color: #c0c5ce;
+}
+:root[data-theme="dark"] .mdo-syntect-none {
+ color: #c0c5ce;
+}
+:root[data-theme="dark"] .mdo-syntect-keyword.mdo-syntect-operator {
+ color: #c0c5ce;
+}
+:root[data-theme="dark"] .mdo-syntect-keyword {
+ color: #b48ead;
+}
+:root[data-theme="dark"] .mdo-syntect-variable, :root[data-theme="dark"] .mdo-syntect-variable.mdo-syntect-other.mdo-syntect-dollar.mdo-syntect-only.mdo-syntect-js {
+ color: #bf616a;
+}
+:root[data-theme="dark"] .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-function, :root[data-theme="dark"] .mdo-syntect-meta.mdo-syntect-require, :root[data-theme="dark"] .mdo-syntect-support.mdo-syntect-function.mdo-syntect-any-method, :root[data-theme="dark"] .mdo-syntect-variable.mdo-syntect-function {
+ color: #8fa1b3;
+}
+:root[data-theme="dark"] .mdo-syntect-support.mdo-syntect-class, :root[data-theme="dark"] .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-class, :root[data-theme="dark"] .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-type.mdo-syntect-class {
+ color: #ebcb8b;
+}
+:root[data-theme="dark"] .mdo-syntect-meta.mdo-syntect-class {
+ color: #eff1f5;
+}
+:root[data-theme="dark"] .mdo-syntect-keyword.mdo-syntect-other.mdo-syntect-special-method {
+ color: #8fa1b3;
+}
+:root[data-theme="dark"] .mdo-syntect-storage {
+ color: #b48ead;
+}
+:root[data-theme="dark"] .mdo-syntect-support.mdo-syntect-function {
+ color: #96b5b4;
+}
+:root[data-theme="dark"] .mdo-syntect-string, :root[data-theme="dark"] .mdo-syntect-constant.mdo-syntect-other.mdo-syntect-symbol, :root[data-theme="dark"] .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-inherited-class {
+ color: #a3be8c;
+}
+:root[data-theme="dark"] .mdo-syntect-constant.mdo-syntect-numeric {
+ color: #d08770;
+}
+:root[data-theme="dark"] .mdo-syntect-none {
+ color: #d08770;
+}
+:root[data-theme="dark"] .mdo-syntect-none {
+ color: #d08770;
+}
+:root[data-theme="dark"] .mdo-syntect-constant {
+ color: #d08770;
+}
+:root[data-theme="dark"] .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-tag {
+ color: #bf616a;
+}
+:root[data-theme="dark"] .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-attribute-name {
+ color: #d08770;
+}
+:root[data-theme="dark"] .mdo-syntect-entity.mdo-syntect-other.mdo-syntect-attribute-name.mdo-syntect-id, :root[data-theme="dark"] .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-entity {
+ color: #8fa1b3;
+}
+:root[data-theme="dark"] .mdo-syntect-meta.mdo-syntect-selector {
+ color: #b48ead;
+}
+:root[data-theme="dark"] .mdo-syntect-none {
+ color: #d08770;
+}
+:root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-heading .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-heading, :root[data-theme="dark"] .mdo-syntect-entity.mdo-syntect-name.mdo-syntect-section {
+ color: #8fa1b3;
+}
+:root[data-theme="dark"] .mdo-syntect-keyword.mdo-syntect-other.mdo-syntect-unit {
+ color: #d08770;
+}
+:root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-bold, :root[data-theme="dark"] .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-bold {
+ color: #ebcb8b;
+font-weight: bold;
+}
+:root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-italic, :root[data-theme="dark"] .mdo-syntect-punctuation.mdo-syntect-definition.mdo-syntect-italic {
+ color: #b48ead;
+font-style: italic;
+}
+:root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-raw.mdo-syntect-inline {
+ color: #a3be8c;
+}
+:root[data-theme="dark"] .mdo-syntect-string.mdo-syntect-other.mdo-syntect-link {
+ color: #bf616a;
+}
+:root[data-theme="dark"] .mdo-syntect-meta.mdo-syntect-link {
+ color: #d08770;
+}
+:root[data-theme="dark"] .mdo-syntect-meta.mdo-syntect-image {
+ color: #d08770;
+}
+:root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-list {
+ color: #bf616a;
+}
+:root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-quote {
+ color: #d08770;
+}
+:root[data-theme="dark"] .mdo-syntect-meta.mdo-syntect-separator {
+ color: #c0c5ce;
+ background-color: #4f5b66;
+}
+:root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-inserted, :root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-inserted.mdo-syntect-git_gutter {
+ color: #a3be8c;
+}
+:root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-deleted, :root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-deleted.mdo-syntect-git_gutter {
+ color: #bf616a;
+}
+:root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-changed, :root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-changed.mdo-syntect-git_gutter {
+ color: #b48ead;
+}
+:root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-ignored, :root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-ignored.mdo-syntect-git_gutter {
+ color: #4f5b66;
+}
+:root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-untracked, :root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-untracked.mdo-syntect-git_gutter {
+ color: #4f5b66;
+}
+:root[data-theme="dark"] .mdo-syntect-constant.mdo-syntect-other.mdo-syntect-color {
+ color: #96b5b4;
+}
+:root[data-theme="dark"] .mdo-syntect-string.mdo-syntect-regexp {
+ color: #96b5b4;
+}
+:root[data-theme="dark"] .mdo-syntect-constant.mdo-syntect-character.mdo-syntect-escape {
+ color: #96b5b4;
+}
+:root[data-theme="dark"] .mdo-syntect-punctuation.mdo-syntect-section.mdo-syntect-embedded, :root[data-theme="dark"] .mdo-syntect-variable.mdo-syntect-interpolation {
+ color: #ab7967;
+}
+:root[data-theme="dark"] .mdo-syntect-invalid.mdo-syntect-illegal {
+ color: #2b303b;
+ background-color: #bf616a;
+}
+:root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-deleted.mdo-syntect-git_gutter {
+ color: #f92672;
+}
+:root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-inserted.mdo-syntect-git_gutter {
+ color: #a6e22e;
+}
+:root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-changed.mdo-syntect-git_gutter {
+ color: #967efb;
+}
+:root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-ignored.mdo-syntect-git_gutter {
+ color: #565656;
+}
+:root[data-theme="dark"] .mdo-syntect-markup.mdo-syntect-untracked.mdo-syntect-git_gutter {
+ color: #565656;
+}
+
 .mdo-source-meta{margin-top:3rem;border:0;padding:1rem 0 1.5rem;font-size:.8rem;line-height:1.4;color:var(--text-light);text-align:center}
 </style>
 <style id="mdo-theme-toggle">
@@ -72,6 +1221,44 @@ h3 {
   font-size: 1.4rem;
 }
 
+/* Print typography. simple.css already removes the header, nav, and site footer
+   in print; these rules only shrink the screen type scale so a document stays
+   readable and page-efficient on paper. Units are pt so they are independent of
+   browser root font size. */
+@media print {
+  body {
+    font-size: 11pt;
+    line-height: 1.4;
+  }
+
+  h1 {
+    font-size: 20pt;
+  }
+
+  h2 {
+    font-size: 15pt;
+  }
+
+  h3 {
+    font-size: 12.5pt;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin-top: 1.2em;
+  }
+
+  p {
+    margin: 0 0 0.6em;
+  }
+
+  a,
+  a:visited {
+    color: inherit;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -80,17 +1267,19 @@ h3 {
 <p><code>mdo</code> is a small, fast, self-contained command-line tool that turns a
 Markdown file into a styled, standalone HTML5 page — because Markdown is
 great for writing and diffing, but calmer to <em>read</em> in a browser. Pages
-include embedded <a href="https://simplecss.org/" rel="noopener noreferrer">simple.css</a> styling and automatic
-light/dark mode with a manual toggle, and mdo makes no network calls at
-runtime. With the optional file-manager integration, opening a <code>.md</code> file as
+include embedded <a href="https://simplecss.org/" rel="noopener noreferrer">simple.css</a> styling, static syntax
+highlighting, GFM alerts, YAML front matter support (hidden metadata and
+<code>title:</code>), compact print styling, and automatic light/dark mode with a manual
+toggle. mdo makes no network calls at runtime. With the optional file-manager integration, opening a <code>.md</code> file as
 rendered HTML is as fast as opening it in a text editor. Linux, macOS, and
 Windows.</p>
 <p>Project site: <a href="https://maphew.github.io/mdo/" rel="noopener noreferrer">https://maphew.github.io/mdo/</a> ·
 Public metrics: <a href="https://maphew.github.io/mdo/metrics/" rel="noopener noreferrer">https://maphew.github.io/mdo/metrics/</a></p>
 <h2>Install</h2>
 <p>Linux and macOS:</p>
-<pre><code class="language-bash">curl -fsSL https://maphew.github.io/mdo/install.sh | sh
-</code></pre>
+<pre class="mdo-highlight mdo-syntect-code"><code class="language-bash"><span class="mdo-syntect-source mdo-syntect-shell mdo-syntect-bash"><span class="mdo-syntect-meta mdo-syntect-function-call mdo-syntect-shell"><span class="mdo-syntect-variable mdo-syntect-function mdo-syntect-shell">curl</span></span><span class="mdo-syntect-meta mdo-syntect-function-call mdo-syntect-arguments mdo-syntect-shell"><span class="mdo-syntect-variable mdo-syntect-parameter mdo-syntect-option mdo-syntect-shell"><span class="mdo-syntect-punctuation mdo-syntect-definition mdo-syntect-parameter mdo-syntect-shell"> -</span>fsSL</span> https://maphew.github.io/mdo/install.sh</span> <span class="mdo-syntect-keyword mdo-syntect-operator mdo-syntect-logical mdo-syntect-pipe mdo-syntect-shell">|</span> <span class="mdo-syntect-meta mdo-syntect-function-call mdo-syntect-shell"><span class="mdo-syntect-variable mdo-syntect-function mdo-syntect-shell">sh</span></span>
+</span></code></pre>
+
 <p>Windows PowerShell:</p>
 <pre><code class="language-powershell">irm https://maphew.github.io/mdo/install.ps1 | iex
 </code></pre>
@@ -98,7 +1287,11 @@ Public metrics: <a href="https://maphew.github.io/mdo/metrics/" rel="noopener no
 <a href="https://github.com/maphew/mdo/releases" rel="noopener noreferrer">GitHub Release</a>, verify it against
 <code>SHA256SUMS</code>, and install into a user-local bin directory
 (<code>$HOME/.local/bin</code>, or <code>%LOCALAPPDATA%\mdo\bin</code> on Windows; set
-<code>MDO_INSTALL_DIR</code> to change). Manual archives are on the Releases page.</p>
+<code>MDO_INSTALL_DIR</code> to change). Supported prebuilt targets are Linux <code>x86_64</code>
+(static musl), macOS universal (Intel and Apple Silicon), and Windows <code>x64</code>.
+<code>install.ps1</code> installs <code>mdo-setup.exe</code>; on Linux, <code>install.sh</code> installs
+<code>mdo-setup</code> and registers the <strong>mdo Setup</strong> application-menu entry. Manual
+archives are on the Releases page.</p>
 <p>Rust users can build from source instead with <code>cargo install mdo-cli</code>
 (needs a working Rust toolchain, including the MSVC linker on Windows), or
 <code>git clone</code> + <code>cargo build --release</code>.</p>
@@ -110,10 +1303,11 @@ engine. Download the signed ARM64 APK from the
 Android installation, build, and usage details are in
 <a href="android/README.md" rel="noopener noreferrer"><code>android/README.md</code></a>.</p>
 <h2>Use</h2>
-<pre><code class="language-bash">mdo FILE.md          # convert once; writes FILE.html next to the source
-mdo --open FILE.md   # render to a temp page and open it in your browser
-mdo --watch FILE.md  # re-render automatically on every save
-</code></pre>
+<pre class="mdo-highlight mdo-syntect-code"><code class="language-bash"><span class="mdo-syntect-source mdo-syntect-shell mdo-syntect-bash"><span class="mdo-syntect-meta mdo-syntect-function-call mdo-syntect-shell"><span class="mdo-syntect-variable mdo-syntect-function mdo-syntect-shell">mdo</span></span><span class="mdo-syntect-meta mdo-syntect-function-call mdo-syntect-arguments mdo-syntect-shell"> FILE.md          <span class="mdo-syntect-comment mdo-syntect-line mdo-syntect-number-sign mdo-syntect-shell"><span class="mdo-syntect-punctuation mdo-syntect-definition mdo-syntect-comment mdo-syntect-begin mdo-syntect-shell">#</span></span><span class="mdo-syntect-comment mdo-syntect-line mdo-syntect-number-sign mdo-syntect-shell"> convert once; writes FILE.html next to the source</span><span class="mdo-syntect-comment mdo-syntect-line mdo-syntect-number-sign mdo-syntect-shell">
+</span></span><span class="mdo-syntect-meta mdo-syntect-function-call mdo-syntect-shell"><span class="mdo-syntect-variable mdo-syntect-function mdo-syntect-shell">mdo</span></span><span class="mdo-syntect-meta mdo-syntect-function-call mdo-syntect-arguments mdo-syntect-shell"><span class="mdo-syntect-variable mdo-syntect-parameter mdo-syntect-option mdo-syntect-shell"><span class="mdo-syntect-punctuation mdo-syntect-definition mdo-syntect-parameter mdo-syntect-shell"> --</span>open</span> FILE.md   <span class="mdo-syntect-comment mdo-syntect-line mdo-syntect-number-sign mdo-syntect-shell"><span class="mdo-syntect-punctuation mdo-syntect-definition mdo-syntect-comment mdo-syntect-begin mdo-syntect-shell">#</span></span><span class="mdo-syntect-comment mdo-syntect-line mdo-syntect-number-sign mdo-syntect-shell"> render to a temp page and open it in your browser</span><span class="mdo-syntect-comment mdo-syntect-line mdo-syntect-number-sign mdo-syntect-shell">
+</span></span><span class="mdo-syntect-meta mdo-syntect-function-call mdo-syntect-shell"><span class="mdo-syntect-variable mdo-syntect-function mdo-syntect-shell">mdo</span></span><span class="mdo-syntect-meta mdo-syntect-function-call mdo-syntect-arguments mdo-syntect-shell"><span class="mdo-syntect-variable mdo-syntect-parameter mdo-syntect-option mdo-syntect-shell"><span class="mdo-syntect-punctuation mdo-syntect-definition mdo-syntect-parameter mdo-syntect-shell"> --</span>watch</span> FILE.md  <span class="mdo-syntect-comment mdo-syntect-line mdo-syntect-number-sign mdo-syntect-shell"><span class="mdo-syntect-punctuation mdo-syntect-definition mdo-syntect-comment mdo-syntect-begin mdo-syntect-shell">#</span></span><span class="mdo-syntect-comment mdo-syntect-line mdo-syntect-number-sign mdo-syntect-shell"> re-render automatically on every save</span><span class="mdo-syntect-comment mdo-syntect-line mdo-syntect-number-sign mdo-syntect-shell">
+</span></span></span></code></pre>
+
 <p><code>mdo --open</code> never leaves <code>.html</code> files beside your Markdown (unless you pass
 <code>--output</code> to redirect it there yourself) — output goes to a stable per-file
 temp path, and relative images and links still resolve.
@@ -123,10 +1317,11 @@ shows the full reference.</p>
 <h2>File-manager integration</h2>
 <p>The core convenience: right-click or double-click a <code>.md</code> file and read it as
 HTML immediately, with no generated files left beside the source.</p>
-<pre><code class="language-bash">mdo --setup                    # guided first-run setup (offers the install)
-mdo --install-file-manager     # add "Open as HTML" for Markdown files
-mdo --uninstall-file-manager   # remove everything the installer added
-</code></pre>
+<pre class="mdo-highlight mdo-syntect-code"><code class="language-bash"><span class="mdo-syntect-source mdo-syntect-shell mdo-syntect-bash"><span class="mdo-syntect-meta mdo-syntect-function-call mdo-syntect-shell"><span class="mdo-syntect-variable mdo-syntect-function mdo-syntect-shell">mdo</span></span><span class="mdo-syntect-meta mdo-syntect-function-call mdo-syntect-arguments mdo-syntect-shell"><span class="mdo-syntect-variable mdo-syntect-parameter mdo-syntect-option mdo-syntect-shell"><span class="mdo-syntect-punctuation mdo-syntect-definition mdo-syntect-parameter mdo-syntect-shell"> --</span>setup                    <span class="mdo-syntect-comment mdo-syntect-line mdo-syntect-number-sign mdo-syntect-shell"><span class="mdo-syntect-punctuation mdo-syntect-definition mdo-syntect-comment mdo-syntect-begin mdo-syntect-shell">#</span></span><span class="mdo-syntect-comment mdo-syntect-line mdo-syntect-number-sign mdo-syntect-shell"> guided first-run setup (offers the install)</span><span class="mdo-syntect-comment mdo-syntect-line mdo-syntect-number-sign mdo-syntect-shell">
+</span></span></span><span class="mdo-syntect-meta mdo-syntect-function-call mdo-syntect-shell"><span class="mdo-syntect-variable mdo-syntect-function mdo-syntect-shell">mdo</span></span><span class="mdo-syntect-meta mdo-syntect-function-call mdo-syntect-arguments mdo-syntect-shell"><span class="mdo-syntect-variable mdo-syntect-parameter mdo-syntect-option mdo-syntect-shell"><span class="mdo-syntect-punctuation mdo-syntect-definition mdo-syntect-parameter mdo-syntect-shell"> --</span>install-file-manager     <span class="mdo-syntect-comment mdo-syntect-line mdo-syntect-number-sign mdo-syntect-shell"><span class="mdo-syntect-punctuation mdo-syntect-definition mdo-syntect-comment mdo-syntect-begin mdo-syntect-shell">#</span></span><span class="mdo-syntect-comment mdo-syntect-line mdo-syntect-number-sign mdo-syntect-shell"> add "Open as HTML" for Markdown files</span><span class="mdo-syntect-comment mdo-syntect-line mdo-syntect-number-sign mdo-syntect-shell">
+</span></span></span><span class="mdo-syntect-meta mdo-syntect-function-call mdo-syntect-shell"><span class="mdo-syntect-variable mdo-syntect-function mdo-syntect-shell">mdo</span></span><span class="mdo-syntect-meta mdo-syntect-function-call mdo-syntect-arguments mdo-syntect-shell"><span class="mdo-syntect-variable mdo-syntect-parameter mdo-syntect-option mdo-syntect-shell"><span class="mdo-syntect-punctuation mdo-syntect-definition mdo-syntect-parameter mdo-syntect-shell"> --</span>uninstall-file-manager   <span class="mdo-syntect-comment mdo-syntect-line mdo-syntect-number-sign mdo-syntect-shell"><span class="mdo-syntect-punctuation mdo-syntect-definition mdo-syntect-comment mdo-syntect-begin mdo-syntect-shell">#</span></span><span class="mdo-syntect-comment mdo-syntect-line mdo-syntect-number-sign mdo-syntect-shell"> remove everything the installer added</span><span class="mdo-syntect-comment mdo-syntect-line mdo-syntect-number-sign mdo-syntect-shell">
+</span></span></span></span></code></pre>
+
 <ul>
 <li><strong>Windows</strong> — right-click a <code>.md</code> file → <strong>Open as HTML</strong> (per-user
 registry entries only; no admin rights). Release ZIPs include a
@@ -145,11 +1340,10 @@ input only. mdo makes no network calls at runtime, and the file-manager
 integration is strictly per-user. Details and reporting:
 <a href="SECURITY.md" rel="noopener noreferrer">SECURITY.md</a>.</p>
 <h2>Project status — feedback wanted</h2>
-<p>mdo is young and honest about it: v0.5 is released, v0.6 is in progress. It
-does its core job — double-click a <code>.md</code> file, get a rendered page — every
-day on the author's Windows and Linux machines. macOS binaries are built and
-released but are the least exercised, and the Finder integration is still a
-manual recipe.</p>
+<p>mdo is young and honest about it: v0.6.x is released (latest v0.6.3) and runs
+every day on the author's Windows and Linux machines. macOS binaries are built
+and released but are the least exercised, and the Finder integration is still a
+manual recipe. The Android app is in preview.</p>
 <p>What we don't know yet is whether mdo is useful to anyone who isn't the
 author. That's the question this phase of the project exists to answer, and
 you can help:</p>
@@ -183,7 +1377,7 @@ upstream. The bundled <a href="https://simplecss.org/" rel="noopener noreferrer"
 upstream project.</p>
 
 </main>
-<footer class="mdo-source-meta">Source modified: <time datetime="2026-07-22T23:18:50Z">July 22, 2026, 11:18 PM UTC</time></footer>
+<footer class="mdo-source-meta">Source modified: <time datetime="2026-12-30T19:00:55Z">December 30, 2026, 7:00 PM UTC</time></footer>
 <script>
 (function(){var t=document.querySelector('.mdo-source-meta time');if(!t)return;var d=new Date(t.getAttribute('datetime'));if(isNaN(d))return;try{t.textContent=d.toLocaleString(undefined,{year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});}catch(e){}})();
 </script>

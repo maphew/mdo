@@ -15,6 +15,14 @@
 
 ## 0.6.2 - 2026-11-30
 
+- Add static class-based syntax highlighting for fenced code blocks via bundled
+  `syntect` (`InspiredGitHub` light theme and `base16-ocean.dark` dark theme,
+  following both OS preference and the manual theme toggle). Includes common
+  language aliases (`sh`/`shell`/`zsh` -> `bash`, `yml` -> `yaml`,
+  `csharp`/`cs` -> `C#`, `c++` -> `cpp`, `jsonc` -> `json`,
+  `ts`/`tsx`/`typescript` -> `js`), omits highlight CSS when unused, caps
+  highlighted blocks at 200 KiB, and splices generated spans inside the
+  `ammonia` sanitizer boundary.
 - Render GitHub-flavored alerts (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`,
   `[!WARNING]`, `[!CAUTION]`) as styled callouts with light/dark palettes that
   follow the theme toggle and, when JavaScript is disabled, the OS color

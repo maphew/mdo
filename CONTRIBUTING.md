@@ -27,9 +27,9 @@ file-manager action — those three answer most questions up front.
 ## Code contributions
 
 PRs are welcome, for anything beyond a small fix please open an issue or
-discussion first. Current scope and non-goals live in the v0.6 planning notes; 
-in short: mdo wants to stay a small, fast, self-contained reader's tool. No GUI, 
-no embedded, web server, no template marketplace (this last one is a bit squishy).
+discussion first. mdo wants to stay a small, fast, self-contained reader's
+tool: no GUI, no embedded web server, and no template marketplace (see
+[docs/adr/](docs/adr/) and open GitHub Issues for current scope decisions).
 
 ### Build and test
 
@@ -43,9 +43,9 @@ cargo test --all-targets
 Quality gates that CI enforces (run them before pushing):
 
 ```bash
-cargo fmt --check
-cargo clippy --all-targets -- -D warnings
-cargo test --all-targets --locked
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-targets --all-features --locked
 ```
 
 Or run all of them, plus the version-consistency and tracker-hygiene checks CI
@@ -61,7 +61,10 @@ is hardcoded to a Go/Nix toolchain and reports inapplicable failures here.
 
 Platform notes: the file-manager integration code is `cfg`-gated per platform,
 so Windows-specific code only compiles on Windows and likewise for Linux.
-CI covers Linux, macOS, and Windows.
+CI covers Linux (`ubuntu-latest`, including static musl verification),
+Windows (`windows-latest`), and Android debug/release builds and lint; macOS
+universal binaries are built and tested in `.github/workflows/release.yml` on
+release tags.
 
 ### Issue tracking
 
