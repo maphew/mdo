@@ -182,7 +182,7 @@ mdo.exe --uninstall-file-manager
 - Uses `mdo-open.exe` when present beside `mdo.exe` for flash-free launches; otherwise falls back to `mdo.exe`.
 - `mdo-setup.exe` and no-file `mdo-open.exe` launch guided setup in Windows Terminal (`wt`) or a plain console fallback.
 
-See [Windows implementation details](file-manager-integration.md#windows-explorer).
+See [Windows implementation details](file-manager-integration.md).
 
 ### Linux File Managers
 
@@ -197,7 +197,7 @@ mdo --uninstall-file-manager
 - The hosted installer also registers a separate **mdo Setup** menu launcher that stays installed after `mdo --uninstall-file-manager`.
 - `mdo-setup` runs inline inside a terminal or opens a detected terminal emulator when launched from a GUI.
 
-See [Linux implementation details](file-manager-integration.md#linux-file-managers).
+See [Linux implementation details](file-manager-integration.md).
 
 ### macOS Finder
 

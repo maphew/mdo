@@ -53,8 +53,10 @@ does not request broad storage access. Key behavior:
 - In-document `#fragment` links scroll inside the page; external links open
   in another app chosen by Android.
 - The WebView runs strictly offline (network loads and direct file/content
-  URI access are disabled), and the currently selected document persists
-  across screen rotation and activity recreation.
+  URI access are disabled; JavaScript and DOM storage stay enabled locally
+  for the theme toggle and local-time footer formatting). The currently
+  opened document URI persists across screen rotation and activity recreation
+  (shared plain text is not restored on recreation).
 - Relative local images are not yet resolved through document-provider URIs.
 
 The app's privacy policy is

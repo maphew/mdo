@@ -52,7 +52,7 @@ Or run all of them, plus the version-consistency and tracker-hygiene checks CI
 cannot see, through one script:
 
 ```bash
-scripts/preflight.sh          # formatting, Clippy, tests, Python tests, versions
+scripts/preflight.sh          # formatting, Clippy, tests, Python tests, docs check, versions
 scripts/preflight.sh --full   # adds cargo audit, cargo package, Android build
 ```
 

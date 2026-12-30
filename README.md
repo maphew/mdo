@@ -6,9 +6,9 @@ great for writing and diffing, but calmer to *read* in a browser. Pages
 include embedded [simple.css](https://simplecss.org/) styling, static syntax
 highlighting, GFM alerts, YAML front matter support (hidden metadata and
 `title:`), compact print styling, and automatic light/dark mode with a manual
-toggle. mdo makes no network calls at runtime. With the optional file-manager integration, opening a `.md` file as
-rendered HTML is as fast as opening it in a text editor. Linux, macOS, and
-Windows.
+toggle. mdo makes no network calls at runtime. With the optional file-manager
+integration, opening a `.md` file as rendered HTML is as fast as opening it in
+a text editor. Linux, macOS, and Windows.
 
 Project site: <https://maphew.github.io/mdo/> ·
 Public metrics: <https://maphew.github.io/mdo/metrics/>

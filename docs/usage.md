@@ -106,12 +106,14 @@ control characters in the temp filename stem are replaced with `_` (falling
 back to `document.html` if nothing else remains).
 
 A `<base href="file:///...">` tag pointing at the source folder is
-automatically injected whenever the output directory differs from the source
-directory (including `--output` to another folder, not just `--open`), so
-relative images and links still resolve. Reserved and non-ASCII characters
-(spaces, `#`, `%`, `?`, Unicode) are percent-encoded, and Windows drive
-letters, UNC paths, and `\\?\` prefixes are handled; the tag is omitted if no
-valid `file://` URL can be formed.
+automatically injected whenever the output directory already exists and differs
+from the source directory (always true for `--open`, because the temp directory
+is created first, and for `--output` into an existing directory; tracked in
+bead `mdo-5l7` for newly created `--output` parent directories), so relative
+images and links still resolve. Reserved and non-ASCII characters (spaces, `#`,
+`%`, `?`, Unicode) are percent-encoded, and Windows drive letters, UNC paths,
+and `\\?\` prefixes are handled; the tag is omitted if no valid `file://` URL
+can be formed.
 
 ## Examples
 
@@ -174,8 +176,9 @@ mdo --verbose input.md
   (Known edge case: for a symlinked input, mdo watches the target's parent
   directory, so replacing the symlink itself is not detected.)
 - **Combined `--open --watch`:** Renders immediately, opens the browser once
-  after the initial render (keeping watch running even if that launch fails),
-  and re-renders in place on later saves without opening extra browser tabs.
+  if the initial render succeeds (keeping watch running even if that launch
+  fails), and re-renders in place on later saves without opening extra browser
+  tabs.
 - **Linux browser openers:** `--open` tries `xdg-open`, `gio open`,
   `gnome-open`, `kde-open5`, `kde-open`, and `wslview` in order and waits up
   to 2 seconds to catch immediate non-zero exits (such as no configured
@@ -184,8 +187,8 @@ mdo --verbose input.md
   `assemble`, `write`, and `total` timings to `stderr` only (with `0.000 ms`
   for skipped stages such as `sanitize` under `--unsafe-html` or `assemble`
   under `--bare`, and `--css` read time included in `read`). With `--open`,
-  it also prints browser-launch initiation time on `stderr`. In `--watch`
-  mode, it reports timings for each re-render.
+  it also prints browser-launch initiation time on `stderr` when the launch
+  succeeds. In `--watch` mode, it reports timings for each re-render.
 
 ## First-run setup
 

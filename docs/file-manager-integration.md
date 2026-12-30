@@ -141,8 +141,9 @@ Result after install:
 mdo does not ship a macOS installer yet (the macOS universal archive includes
 `mdo-open` as a passthrough to `mdo --open`, and does not ship `mdo-setup`; if
 built via Cargo on macOS, `mdo-setup` exits `2` and points to `mdo --setup`),
-but Finder can run `mdo --open` through a per-user Automator Quick Action. Apple documents Quick Action
-workflows and shell-script actions in the Automator User Guide:
+but Finder can run `mdo --open` through a per-user Automator Quick Action.
+Apple documents Quick Action workflows and shell-script actions in the
+Automator User Guide:
 
 - [Quick Action workflows](https://support.apple.com/en-by/guide/automator/use-quick-action-workflows-aut73234890a/2.10/mac/15.0)
 - [Run Shell Script](https://support.apple.com/guide/automator/use-scripts-aut4bb6b2b4f/mac)

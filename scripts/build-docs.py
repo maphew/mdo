@@ -8,7 +8,8 @@ docs/assets/site.css override so it can demo the faux browser window
 (see docs/faux-browser-window.md).
 
 Internal audit records (docs/DOC_INVENTORY.md and docs/staged-for-removal/)
-are excluded so they are not published to GitHub Pages.
+are excluded from HTML rendering (and removed before Pages upload in
+.github/workflows/pages.yml).
 
 Cross-page links in the Markdown sources point at .md files so they work
 when browsing the sources on GitHub; after rendering, relative .md hrefs

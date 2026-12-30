@@ -94,6 +94,46 @@ class CheckDocsTests(unittest.TestCase):
         self.assertFalse(build_docs.should_skip("docs/index.md"))
         self.assertFalse(build_docs.should_skip("docs/adr/0001-rename-to-mdo.md"))
 
+    def test_inventory_coverage_requires_table_first_column_and_recurses(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            staged = root / "docs" / "staged-for-removal"
+            (staged / "sub").mkdir(parents=True)
+            (root / "docs" / "DOC_INVENTORY.md").write_text(
+                "README.md is mentioned in prose only.\n\n"
+                "| Path | Seam |\n"
+                "| --- | --- |\n"
+                "| `docs/ok.md` | User-facing |\n",
+                encoding="utf-8",
+            )
+            (staged / "MANIFEST.md").write_text(
+                "| Staged file | Reason |\n"
+                "| --- | --- |\n"
+                "| `old.md` | obsolete |\n",
+                encoding="utf-8",
+            )
+            (staged / "old.md").write_text("# Old\n", encoding="utf-8")
+            (staged / "sub" / "nested.md").write_text("# Nested\n", encoding="utf-8")
+
+            errors = check_docs.check_inventory_coverage(
+                ["README.md", "docs/ok.md", "docs/staged-for-removal/old.md"],
+                root,
+            )
+            self.assertEqual(
+                errors,
+                [
+                    "Missing from docs/DOC_INVENTORY.md table: README.md",
+                    "Missing from docs/staged-for-removal/MANIFEST.md table: sub/nested.md",
+                ],
+            )
+
+    def test_parse_nul_paths_preserves_utf8_and_spaces(self) -> None:
+        raw = "docs/café notes.md\0README.md\0"
+        self.assertEqual(
+            check_docs.parse_nul_paths(raw),
+            ["README.md", "docs/café notes.md"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

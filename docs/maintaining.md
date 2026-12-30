@@ -108,8 +108,9 @@ before submitting to a tap, bucket, or the WinGet repository.
 
 The GitHub Pages site is the `docs/` directory, deployed by
 `.github/workflows/pages.yml` on every push to `main`. The workflow builds
-mdo, then renders every `docs/**/*.md` page to HTML with
-`scripts/build-docs.py` using mdo's out-of-the-box settings — so the site
+mdo, then renders the public `docs/**/*.md` pages to HTML with
+`scripts/build-docs.py` (skipping internal audit records listed below) using
+mdo's out-of-the-box settings - so the site
 shows the same output users get on their own machines. The one exception is
 the homepage `docs/index.md`, rendered with the `--css docs/assets/site.css`
 override to demo the [faux browser window](faux-browser-window.md).
@@ -126,8 +127,10 @@ python3 scripts/build-docs.py
 ```
 
 `scripts/build-docs.py` skips `docs/DOC_INVENTORY.md` and
-`docs/staged-for-removal/` so internal audit records are not published as
-Pages HTML. Run `python3 scripts/check-docs.py` (also enforced in CI and
+`docs/staged-for-removal/`, and `.github/workflows/pages.yml` removes them
+before uploading the site artifact, so neither raw Markdown nor HTML for
+internal audit records is published to GitHub Pages. Run
+`python3 scripts/check-docs.py` (also enforced in CI and
 `scripts/preflight.sh`) to verify `docs/usage.md` CLI help freshness,
 `README.html` freshness, local Markdown link resolution, and
 `docs/DOC_INVENTORY.md` coverage.

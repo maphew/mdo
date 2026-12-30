@@ -32,9 +32,9 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 USAGE_MD = REPO_ROOT / "docs" / "usage.md"
 README_MD = REPO_ROOT / "README.md"
 README_HTML = REPO_ROOT / "README.html"
-INVENTORY_MD = REPO_ROOT / "docs" / "DOC_INVENTORY.md"
-STAGED_DIR = REPO_ROOT / "docs" / "staged-for-removal"
-MANIFEST_MD = STAGED_DIR / "MANIFEST.md"
+INVENTORY_REL = Path("docs") / "DOC_INVENTORY.md"
+STAGED_REL = Path("docs") / "staged-for-removal"
+MANIFEST_NAME = "MANIFEST.md"
 
 CLI_BEGIN = "<!-- BEGIN GENERATED: mdo --help -->"
 CLI_END = "<!-- END GENERATED: mdo --help -->"
@@ -122,15 +122,38 @@ def extract_local_links(markdown: str) -> list[str]:
     return targets
 
 
+def parse_nul_paths(raw: str) -> list[str]:
+    return sorted(entry for entry in raw.split("\0") if entry)
+
+
+def extract_table_first_column(markdown: str) -> set[str]:
+    entries: set[str] = set()
+    for line in markdown.replace("\r\n", "\n").splitlines():
+        stripped = line.lstrip()
+        if not stripped.startswith("|"):
+            continue
+        cells = stripped.split("|")
+        if len(cells) < 3:
+            continue
+        first = cells[1].strip()
+        if not first or re.fullmatch(r":?-{3,}:?", first):
+            continue
+        value = first.strip("`").strip()
+        if value:
+            entries.add(value)
+    return entries
+
+
 def tracked_markdown_files(repo_root: Path = REPO_ROOT) -> list[str]:
     result = subprocess.run(
-        ["git", "ls-files", "*.md"],
+        ["git", "-c", "core.quotepath=false", "ls-files", "-z", "--", "*.md"],
         cwd=repo_root,
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=True,
     )
-    return sorted(line.strip() for line in result.stdout.splitlines() if line.strip())
+    return parse_nul_paths(result.stdout)
 
 
 def run_mdo_help() -> str:
@@ -241,36 +264,45 @@ def check_inventory_coverage(
     md_files: list[str], repo_root: Path = REPO_ROOT
 ) -> list[str]:
     errors: list[str] = []
-    inventory_text = (repo_root / "docs" / "DOC_INVENTORY.md").read_text(
-        encoding="utf-8"
-    )
+    inventory_path = repo_root / INVENTORY_REL
+    inventory_text = inventory_path.read_text(encoding="utf-8")
+    inventory_entries = extract_table_first_column(inventory_text)
     for rel in md_files:
         if rel.startswith("docs/staged-for-removal/"):
             continue
-        if rel not in inventory_text:
-            errors.append(f"Missing from docs/DOC_INVENTORY.md: {rel}")
+        if rel not in inventory_entries:
+            errors.append(f"Missing from docs/DOC_INVENTORY.md table: {rel}")
 
-    staged_dir = repo_root / "docs" / "staged-for-removal"
+    staged_dir = repo_root / STAGED_REL
     if staged_dir.is_dir():
-        manifest_path = staged_dir / "MANIFEST.md"
+        manifest_path = staged_dir / MANIFEST_NAME
         staged_items = sorted(
-            p.name
-            for p in staged_dir.iterdir()
-            if p.is_file() and p.name != "MANIFEST.md"
+            p.relative_to(staged_dir).as_posix()
+            for p in staged_dir.rglob("*")
+            if p.is_file() and p != manifest_path
         )
         if staged_items and not manifest_path.is_file():
             errors.append("docs/staged-for-removal/MANIFEST.md is missing")
         elif manifest_path.is_file():
-            manifest_text = manifest_path.read_text(encoding="utf-8")
+            manifest_entries = extract_table_first_column(
+                manifest_path.read_text(encoding="utf-8")
+            )
             for name in staged_items:
-                if name not in manifest_text:
+                if name not in manifest_entries:
                     errors.append(
-                        f"Missing from docs/staged-for-removal/MANIFEST.md: {name}"
+                        f"Missing from docs/staged-for-removal/MANIFEST.md table: {name}"
                     )
     return errors
 
 
+def configure_stdio() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+
+
 def main(argv: list[str] | None = None) -> int:
+    configure_stdio()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--update-cli-help",
