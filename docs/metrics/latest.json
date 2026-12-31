@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-30T16:06:48Z",
+  "collected_at": "2026-12-31T16:25:56Z",
   "crates_io": {
     "crate": {
       "created_at": "2026-05-30T00:01:38.591296Z",
@@ -21,7 +21,7 @@
     "releases": {
       "releases": [
         {
-          "asset_downloads": 7,
+          "asset_downloads": 8,
           "assets": [
             {
               "browser_download_url": "https://github.com/maphew/mdo/releases/download/v0.6.3/mdo-android-arm64.aab",
@@ -46,7 +46,7 @@
             },
             {
               "browser_download_url": "https://github.com/maphew/mdo/releases/download/v0.6.3/mdo-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 2,
+              "download_count": 3,
               "name": "mdo-x86_64-unknown-linux-musl.tar.gz",
               "size": 3232189,
               "updated_at": "2026-12-29T22:02:30Z"
@@ -343,7 +343,7 @@
         "ok": true,
         "status": 200
       },
-      "total_asset_downloads": 259
+      "total_asset_downloads": 260
     },
     "repository": {
       "repository": {
@@ -353,9 +353,9 @@
         "full_name": "maphew/mdo",
         "html_url": "https://github.com/maphew/mdo",
         "open_issues": 1,
-        "pushed_at": "2026-12-29T21:59:25Z",
-        "stars": 5,
-        "updated_at": "2026-11-11T17:11:27Z",
+        "pushed_at": "2026-12-30T22:35:38Z",
+        "stars": 6,
+        "updated_at": "2026-12-30T23:06:23Z",
         "watchers": 0
       },
       "source": "https://api.github.com/repos/maphew/mdo",
